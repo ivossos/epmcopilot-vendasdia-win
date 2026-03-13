@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "epbcs-vendas": {
+      "command": "python3",
+      "args": ["/Users/ioannisvossos/Downloads/epmcopilot-vendasdia/epbcs_vendas_mcp.py"],
+      "env": {
+        "EPBCS_VENDAS_URL": "https://savegnago-test-gruposavegnago.epm.sa-vinhedo-1.ocs.oraclecloud.com",
+        "EPBCS_VENDAS_USER": "ivossos@gmail.com",
+        "EPBCS_VENDAS_PASS": "Athina303155$"
+      }
+    }
+  }
+}
