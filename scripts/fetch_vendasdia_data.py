@@ -226,11 +226,13 @@ async def fetch_all(mes, ano):
     return subst, all_records
 
 # ── Build output ──────────────────────────────────────────────────────────────
-def build_output(subst, records, mes, ano):
-    dia_realizado = int(subst.get("Dia_Realizado", 0))
-    mes_realizado = subst.get("Mes_Realizado", mes)
-    ano_realizado = subst.get("Ano_Realizado", ano)
-    ano_orc       = subst.get("Ano_Orc",       ano)
+def build_output(subst, records, mes, ano, dia_override=None):
+    # CLI args take precedence — they represent what was actually queried.
+    # Subst vars reflect the *current* EPBCS state, which may differ from the requested period.
+    dia_realizado = dia_override if dia_override is not None else int(subst.get("Dia_Realizado", 0))
+    mes_realizado = mes   # use the queried period (CLI arg), not the live EPBCS subst var
+    ano_realizado = ano   # same for year
+    ano_orc       = subst.get("Ano_Orc", ano)
 
     def clean(tag):
         return [
@@ -261,11 +263,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mes", default="Mar",  help="Membro Periodo (ex: Mar)")
     ap.add_argument("--ano", default="FY26", help="Membro Ano (ex: FY26)")
+    ap.add_argument("--dia", default=None, type=int,
+                    help="Dia realizado override (ex: 15). Default: reads Dia_Realizado subst var")
     args = ap.parse_args()
 
-    print(f"Fetching VendasDia  mes={args.mes}  ano={args.ano} …")
+    print(f"Fetching VendasDia  mes={args.mes}  ano={args.ano}  dia={args.dia or '(from subst var)'} …")
     subst, records = asyncio.run(fetch_all(args.mes, args.ano))
-    output = build_output(subst, records, args.mes, args.ano)
+    output = build_output(subst, records, args.mes, args.ano, dia_override=args.dia)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")

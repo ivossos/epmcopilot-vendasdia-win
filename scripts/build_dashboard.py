@@ -126,11 +126,10 @@ with open(DASHBOARD_FILE) as f:
 # Replace const D = {...}; block
 new_block = f"const D = {payload_json};"
 html_new = re.sub(
-    r"const D\s*=\s*\{.*?\};",
+    r"const D\s*=\s*\{[^;]*\};",
     new_block,
     html,
     count=1,
-    flags=re.DOTALL,
 )
 
 if html_new == html:

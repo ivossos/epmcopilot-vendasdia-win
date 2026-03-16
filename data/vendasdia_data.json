@@ -1,200 +1,1430 @@
 {
   "meta": {
-    "dia_realizado": 2,
-    "mes_realizado": "Mar",
+    "dia_realizado": 15,
+    "mes_realizado": "Jan",
     "ano_realizado": "FY26",
     "ano_orc": "FY26",
-    "mes_query": "Mar",
+    "mes_query": "Jan",
     "ano_query": "FY26",
-    "generated_at": "2026-03-12T11:06:21Z",
+    "generated_at": "2026-03-15T15:08:27Z",
     "source": "EPBCS VendaDia"
   },
   "por_dia": [
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Total Venda",
-      "value": 24835985.56
-    },
-    {
-      "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Total Venda",
-      "value": 21282938.02
+      "value": 23236675.169999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Total Venda",
-      "value": 21914173.7
+      "value": 25870070.86
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Total Venda",
-      "value": 20791993.54
+      "value": 19827779.11
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Qtd Venda",
-      "value": 2727076.2460000003
+      "col": "5",
+      "account": "Total Venda",
+      "value": 21673016.91
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Total Venda",
+      "value": 21753087.32
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Total Venda",
+      "value": 22304249.3
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Total Venda",
+      "value": 24135342.03
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Total Venda",
+      "value": 27865360.55
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Total Venda",
+      "value": 30508987.01
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Total Venda",
+      "value": 20374533.13
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Total Venda",
+      "value": 18225922.19
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Total Venda",
+      "value": 17698884.27
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Total Venda",
+      "value": 17967800.04
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Total Venda",
+      "value": 20137770.24
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Total Venda",
+      "value": 21222986.23
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Total Venda",
+      "value": 26808736.48
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Total Venda",
+      "value": 18343104.02
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Total Venda",
+      "value": 16537606.77
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Total Venda",
+      "value": 19981589.21
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Total Venda",
+      "value": 16991562.55
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Total Venda",
+      "value": 17805248.95
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Total Venda",
+      "value": 25670781.96
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Total Venda",
+      "value": 26676271.04
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Total Venda",
+      "value": 18721140.35
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Total Venda",
+      "value": 16190343.76
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Total Venda",
+      "value": 16578705.78
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Total Venda",
+      "value": 18084465.57
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Total Venda",
+      "value": 21167376.41
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Total Venda",
+      "value": 26185203.39
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Total Venda",
+      "value": 33247770.95
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Qtd Venda",
-      "value": 2538415.306
+      "value": 2759401.277
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Qtd Venda",
-      "value": 2651528.454
+      "value": 2974105.764
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Qtd Venda",
-      "value": 2533356.414
+      "value": 2214179.0100000002
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Lucratividade Total",
-      "value": 5707859.887436
+      "col": "5",
+      "account": "Qtd Venda",
+      "value": 2569182.377
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Qtd Venda",
+      "value": 2644641.096
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Qtd Venda",
+      "value": 2676926.654
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Qtd Venda",
+      "value": 2839950.281
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Qtd Venda",
+      "value": 3775854.517
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Qtd Venda",
+      "value": 3555418.819
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Qtd Venda",
+      "value": 2266293.579
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Qtd Venda",
+      "value": 2264233.578
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Qtd Venda",
+      "value": 2362312.688
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Qtd Venda",
+      "value": 2279930.284
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Qtd Venda",
+      "value": 2362576.773
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Qtd Venda",
+      "value": 2700368.376
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Qtd Venda",
+      "value": 3113471.055
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Qtd Venda",
+      "value": 2011840.898
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Qtd Venda",
+      "value": 1997564.53
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Qtd Venda",
+      "value": 2439025.149
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Qtd Venda",
+      "value": 2069674.835
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Qtd Venda",
+      "value": 2038486.861
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Qtd Venda",
+      "value": 3787424.128
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Qtd Venda",
+      "value": 3006716.485
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Qtd Venda",
+      "value": 2072403.518
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Qtd Venda",
+      "value": 1989047.3
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Qtd Venda",
+      "value": 2079553.878
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Qtd Venda",
+      "value": 2262101.875
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Qtd Venda",
+      "value": 2506278.086
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Qtd Venda",
+      "value": 3485980.161
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Qtd Venda",
+      "value": 3785837.858
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Lucratividade Total",
-      "value": 4575913.746547
+      "value": 4629774.598669
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Lucratividade Total",
-      "value": 4508049.151496
+      "value": 5248229.769807
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Lucratividade Total",
-      "value": 4263255.844888
+      "value": 4253335.162609
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Custo Bruto Produto",
-      "value": 17903239.993207
+      "col": "5",
+      "account": "Lucratividade Total",
+      "value": 4716006.662083
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Lucratividade Total",
+      "value": 4666013.549481
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Lucratividade Total",
+      "value": 4785233.010379
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Lucratividade Total",
+      "value": 4882724.1008
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Lucratividade Total",
+      "value": 4843951.941043
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Lucratividade Total",
+      "value": 6316952.295243
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Lucratividade Total",
+      "value": 4699002.557281
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Lucratividade Total",
+      "value": 4081667.737216
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Lucratividade Total",
+      "value": 3817676.646098
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Lucratividade Total",
+      "value": 3927303.563469
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Lucratividade Total",
+      "value": 4124492.246694
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Lucratividade Total",
+      "value": 4120375.928088
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Lucratividade Total",
+      "value": 5555897.440402
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Lucratividade Total",
+      "value": 4164275.4500370002
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Lucratividade Total",
+      "value": 3675886.72207
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Lucratividade Total",
+      "value": 4410892.19191
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Lucratividade Total",
+      "value": 3740849.060637
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Lucratividade Total",
+      "value": 3728292.656399
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Lucratividade Total",
+      "value": 4405252.671757
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Lucratividade Total",
+      "value": 5545275.427428
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Lucratividade Total",
+      "value": 4205695.066631
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Lucratividade Total",
+      "value": 3598573.096124
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Lucratividade Total",
+      "value": 3631679.57009
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Lucratividade Total",
+      "value": 3940731.778219
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Lucratividade Total",
+      "value": 4178592.781929
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Lucratividade Total",
+      "value": 4964641.178352
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Lucratividade Total",
+      "value": 6752067.993125
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Custo Bruto Produto",
-      "value": 15724771.556979999
+      "value": 17528298.779217
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Custo Bruto Produto",
-      "value": 16444109.409386
+      "value": 19450745.652127
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Custo Bruto Produto",
-      "value": 15589353.465613
+      "value": 14660819.145007
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Custo Liquido Produto",
-      "value": 17086359.446314
+      "col": "5",
+      "account": "Custo Bruto Produto",
+      "value": 15979969.668388
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Custo Bruto Produto",
+      "value": 16125629.40821
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Custo Bruto Produto",
+      "value": 16515058.788239
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Custo Bruto Produto",
+      "value": 18182084.143368
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Custo Bruto Produto",
+      "value": 21966434.24915
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Custo Bruto Produto",
+      "value": 22847603.91979
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Custo Bruto Produto",
+      "value": 14731529.451126
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Custo Bruto Produto",
+      "value": 13345722.352854
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Custo Bruto Produto",
+      "value": 13132657.836225
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Custo Bruto Produto",
+      "value": 13246106.036251
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Custo Bruto Produto",
+      "value": 15111285.857462
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Custo Bruto Produto",
+      "value": 16204060.992641
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Custo Bruto Produto",
+      "value": 20053678.728799
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Custo Bruto Produto",
+      "value": 13306821.13201
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Custo Bruto Produto",
+      "value": 12119027.117033001
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Custo Bruto Produto",
+      "value": 14671922.178814
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Custo Bruto Produto",
+      "value": 12482151.380735
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Custo Bruto Produto",
+      "value": 13272219.508681
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Custo Bruto Produto",
+      "value": 20381289.373116
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Custo Bruto Produto",
+      "value": 19917988.791702
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Custo Bruto Produto",
+      "value": 13631579.267727
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Custo Bruto Produto",
+      "value": 11876398.729882
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Custo Bruto Produto",
+      "value": 12221985.256711
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Custo Bruto Produto",
+      "value": 13335347.663889
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Custo Bruto Produto",
+      "value": 16107698.064835
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Custo Bruto Produto",
+      "value": 20170546.144938
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Custo Bruto Produto",
+      "value": 24984029.715737
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Custo Liquido Produto",
-      "value": 15023020.733515
+      "value": 16675809.583919
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Custo Liquido Produto",
-      "value": 15691299.92439
+      "value": 18509130.77542
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Custo Liquido Produto",
-      "value": 14901543.060139
+      "value": 13964864.075074
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Promocao de Venda",
-      "value": 10558637.73
+      "col": "5",
+      "account": "Custo Liquido Produto",
+      "value": 15253176.378106
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Custo Liquido Produto",
+      "value": 15393017.110679999
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Custo Liquido Produto",
+      "value": 15750444.624064
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Custo Liquido Produto",
+      "value": 17369706.199422
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Custo Liquido Produto",
+      "value": 20982636.408353
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Custo Liquido Produto",
+      "value": 21758520.215528
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Custo Liquido Produto",
+      "value": 14049038.487016
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Custo Liquido Produto",
+      "value": 12763719.074537
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Custo Liquido Produto",
+      "value": 12583040.540672
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Custo Liquido Produto",
+      "value": 12668434.153444
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Custo Liquido Produto",
+      "value": 14458537.743607
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Custo Liquido Produto",
+      "value": 15468308.911962
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Custo Liquido Produto",
+      "value": 19138637.843912
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Custo Liquido Produto",
+      "value": 12701225.460713
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Custo Liquido Produto",
+      "value": 11583008.746473
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Custo Liquido Produto",
+      "value": 14033061.041559
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Custo Liquido Produto",
+      "value": 11913118.293337
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Custo Liquido Produto",
+      "value": 12669193.099713
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Custo Liquido Produto",
+      "value": 19362891.146082
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Custo Liquido Produto",
+      "value": 18995976.49694
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Custo Liquido Produto",
+      "value": 13012336.330612
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Custo Liquido Produto",
+      "value": 11361135.319956
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Custo Liquido Produto",
+      "value": 11695203.349624999
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Custo Liquido Produto",
+      "value": 12765191.032969
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Custo Liquido Produto",
+      "value": 15371941.0616
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Custo Liquido Produto",
+      "value": 19197610.015292
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Custo Liquido Produto",
+      "value": 23829049.892343
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Promocao de Venda",
-      "value": 7962588.68
+      "value": 9358821.78
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Promocao de Venda",
-      "value": 8844960.0
+      "value": 10519595.49
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Promocao de Venda",
-      "value": 8589080.69
+      "value": 7491828.78
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "1",
-      "account": "Impostos Venda",
-      "value": 2041766.22655
+      "col": "5",
+      "account": "Promocao de Venda",
+      "value": 8069711.96
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Promocao de Venda",
+      "value": 8363177.52
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Promocao de Venda",
+      "value": 8862763.63
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Promocao de Venda",
+      "value": 11559130.17
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Promocao de Venda",
+      "value": 15313178.91
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Promocao de Venda",
+      "value": 14302233.85
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Promocao de Venda",
+      "value": 8433157.05
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Promocao de Venda",
+      "value": 6368859.22
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Promocao de Venda",
+      "value": 6677812.7299999995
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Promocao de Venda",
+      "value": 6944110.15
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Promocao de Venda",
+      "value": 9748412.43
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Promocao de Venda",
+      "value": 10826405.64
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Promocao de Venda",
+      "value": 13019347.03
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Promocao de Venda",
+      "value": 8249766.23
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Promocao de Venda",
+      "value": 5982067.59
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Promocao de Venda",
+      "value": 7318576.7
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Promocao de Venda",
+      "value": 6543556.1899999995
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Promocao de Venda",
+      "value": 8355755.17
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Promocao de Venda",
+      "value": 15133792.53
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Promocao de Venda",
+      "value": 13309316.08
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Promocao de Venda",
+      "value": 8643149.26
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Promocao de Venda",
+      "value": 6559714.37
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Promocao de Venda",
+      "value": 6709908.24
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Promocao de Venda",
+      "value": 7349619.17
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Promocao de Venda",
+      "value": 10334541.75
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Promocao de Venda",
+      "value": 13978126.540000001
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Promocao de Venda",
+      "value": 15804383.59
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Impostos Venda",
-      "value": 1684003.540275
+      "value": 1931090.987625
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Impostos Venda",
-      "value": 1714824.62445
+      "value": 2112710.315025
     },
     {
       "scenario": "Real/Trabalho",
       "col": "4",
       "account": "Impostos Venda",
-      "value": 1627194.635275
+      "value": 1609579.87255
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "5",
+      "account": "Impostos Venda",
+      "value": 1703833.87005
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Impostos Venda",
+      "value": 1694056.660075
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Impostos Venda",
+      "value": 1768571.6658
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Impostos Venda",
+      "value": 1882911.7300250002
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Impostos Venda",
+      "value": 2038772.20085
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Impostos Venda",
+      "value": 2433514.4995
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "11",
+      "account": "Impostos Venda",
+      "value": 1626492.08595
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Impostos Venda",
+      "value": 1380535.378475
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Impostos Venda",
+      "value": 1298167.08345
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Impostos Venda",
+      "value": 1372062.323325
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Impostos Venda",
+      "value": 1554740.25
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Impostos Venda",
+      "value": 1634301.39025
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Impostos Venda",
+      "value": 2114201.196075
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "18",
+      "account": "Impostos Venda",
+      "value": 1477603.109525
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Impostos Venda",
+      "value": 1278711.3018
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Impostos Venda",
+      "value": 1537635.976875
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Impostos Venda",
+      "value": 1337595.196325
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Impostos Venda",
+      "value": 1407763.1942
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Impostos Venda",
+      "value": 1902638.142475
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Impostos Venda",
+      "value": 2135019.116
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "25",
+      "account": "Impostos Venda",
+      "value": 1503108.953025
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Impostos Venda",
+      "value": 1230635.344175
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Impostos Venda",
+      "value": 1251822.8605499999
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Impostos Venda",
+      "value": 1378542.7591
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Impostos Venda",
+      "value": 1616842.5668
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Impostos Venda",
+      "value": 2022952.196725
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Impostos Venda",
+      "value": 2666653.0649
     },
     {
       "scenario": "Real/Trabalho",
       "col": "2",
       "account": "Comissao",
-      "value": 1958.1267000000003
+      "value": 1605.3137
     },
     {
       "scenario": "Real/Trabalho",
       "col": "3",
       "account": "Comissao",
-      "value": 8006.714200000001
+      "value": 566.3471
     },
     {
       "scenario": "Real/Trabalho",
-      "col": "4",
+      "col": "5",
       "account": "Comissao",
-      "value": 3171.3824
+      "value": 2475.8345999999997
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "6",
+      "account": "Comissao",
+      "value": 2990.2509
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "7",
+      "account": "Comissao",
+      "value": 2178.8522
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "8",
+      "account": "Comissao",
+      "value": 1963.9626000000003
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "9",
+      "account": "Comissao",
+      "value": 22775.1282
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "10",
+      "account": "Comissao",
+      "value": 765.1905
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "12",
+      "account": "Comissao",
+      "value": 4324.6851
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "13",
+      "account": "Comissao",
+      "value": 6571.9185
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "14",
+      "account": "Comissao",
+      "value": 5306.7
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "15",
+      "account": "Comissao",
+      "value": 2485.2874
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "16",
+      "account": "Comissao",
+      "value": 9256.7503
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "17",
+      "account": "Comissao",
+      "value": 2156.3528
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "19",
+      "account": "Comissao",
+      "value": 2154.0197
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "20",
+      "account": "Comissao",
+      "value": 2192.2361
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "21",
+      "account": "Comissao",
+      "value": 2576.6361999999995
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "22",
+      "account": "Comissao",
+      "value": 2004.041
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "23",
+      "account": "Comissao",
+      "value": 36096.0029
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "24",
+      "account": "Comissao",
+      "value": 532.2861
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "26",
+      "account": "Comissao",
+      "value": 3880.2189
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "27",
+      "account": "Comissao",
+      "value": 3883.936
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "28",
+      "account": "Comissao",
+      "value": 4328.141
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "29",
+      "account": "Comissao",
+      "value": 7657.1408
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "30",
+      "account": "Comissao",
+      "value": 19608.6027
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "31",
+      "account": "Comissao",
+      "value": 3111.1889000000006
     }
   ],
   "por_filial": [
@@ -202,3967 +1432,3967 @@
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Total Venda",
-      "value": 88825090.82
+      "value": 651792371.5500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Total Venda",
-      "value": 87215087.33
+      "value": 640681195.1500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Total Venda",
-      "value": 72372842.02
+      "value": 527021811.37000006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Total Venda",
-      "value": 14551619.32
+      "value": 111600356.91
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Total Venda",
-      "value": 284070.38999999996
+      "value": 1693795.41
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Total Venda",
-      "value": 6555.6
+      "value": 365231.46
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Total Venda",
-      "value": 1610003.49
+      "value": 11111176.400000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Total Venda",
-      "value": 1610003.49
+      "value": 11111176.400000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Qtd Venda",
-      "value": 10450376.42
+      "value": 78890781.69
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Qtd Venda",
-      "value": 10148932.719999999
+      "value": 76794863.386
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Qtd Venda",
-      "value": 7971128.51
+      "value": 57459271.796000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Qtd Venda",
-      "value": 2120297.399
+      "value": 19009051.269
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Qtd Venda",
-      "value": 53864.811
+      "value": 267020.32100000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Qtd Venda",
-      "value": 3642.0
+      "value": 59520.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Qtd Venda",
-      "value": 301443.69999999995
+      "value": 2095918.3040000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Qtd Venda",
-      "value": 301443.69999999995
+      "value": 2095918.3040000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Lucratividade Total",
-      "value": 19055078.630366996
+      "value": 135611342.85406998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Lucratividade Total",
-      "value": 18837947.569118
+      "value": 134314906.89030802
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Lucratividade Total",
-      "value": 16785915.435996998
+      "value": 119928675.42588298
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Lucratividade Total",
-      "value": 1998243.927106
+      "value": 14086663.051555002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Lucratividade Total",
-      "value": 62092.263015
+      "value": 397519.499739
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Lucratividade Total",
-      "value": -8304.056999999999
+      "value": -97951.086869
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Lucratividade Total",
-      "value": 217131.061249
+      "value": 1296435.963762
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Lucratividade Total",
-      "value": 217131.061249
+      "value": 1296435.963762
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Custo Bruto Produto",
-      "value": 65661474.425186
+      "value": 487560689.334664
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Custo Bruto Produto",
-      "value": 64269791.765991
+      "value": 477754383.0034679
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Custo Bruto Produto",
-      "value": 52022868.853
+      "value": 381754205.45921594
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Custo Bruto Produto",
-      "value": 12018723.934487002
+      "value": 94270548.26125802
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Custo Bruto Produto",
-      "value": 212714.24414099997
+      "value": 1230311.5770039998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Custo Bruto Produto",
-      "value": 15484.734363
+      "value": 499317.70599
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Custo Bruto Produto",
-      "value": 1391682.659195
+      "value": 9806306.331196
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Custo Bruto Produto",
-      "value": 1391682.659195
+      "value": 9806306.331196
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Custo Liquido Produto",
-      "value": 62702223.164358005
+      "value": 465277963.41293
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Custo Liquido Produto",
-      "value": 61312755.697381005
+      "value": 455483130.6262319
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Custo Liquido Produto",
-      "value": 49749178.018528
+      "value": 364623781.51097184
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Custo Liquido Produto",
-      "value": 11340373.199716
+      "value": 89244554.23187998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Custo Liquido Produto",
-      "value": 208803.732137
+      "value": 1191409.729811
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Custo Liquido Produto",
-      "value": 14400.747
+      "value": 423385.15356899996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Custo Liquido Produto",
-      "value": 1389467.466977
+      "value": 9794832.786697999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Custo Liquido Produto",
-      "value": 1389467.466977
+      "value": 9794832.786697999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Promocao de Venda",
-      "value": 35955267.1
+      "value": 290130819.74999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Promocao de Venda",
-      "value": 35943382.099999994
+      "value": 290109780.9500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Promocao de Venda",
-      "value": 30385949.9
+      "value": 230384642.94000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Promocao de Venda",
-      "value": 5422617.72
+      "value": 59000822.61
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Promocao de Venda",
-      "value": 134814.47999999998
+      "value": 516404.2
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "TOTAL CDS",
+      "account": "Promocao de Venda",
+      "value": 207911.2
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Promocao de Venda",
-      "value": 11885.0
+      "value": 21038.8
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Promocao de Venda",
-      "value": 11885.0
+      "value": 21038.8
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Impostos Venda",
-      "value": 7067789.02655
+      "value": 50903065.2915
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Impostos Venda",
-      "value": 7064384.064775
+      "value": 50883157.64195001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL SVG",
       "account": "Impostos Venda",
-      "value": 5837748.566675
+      "value": 42469354.441099994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Impostos Venda",
-      "value": 1213002.19325
+      "value": 8269139.62705
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PRT",
       "account": "Impostos Venda",
-      "value": 13174.394850000002
+      "value": 104866.18049999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL CDS",
       "account": "Impostos Venda",
-      "value": 458.90999999999997
+      "value": 39797.393299999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "02 - APS",
       "account": "Impostos Venda",
-      "value": 3404.961775
+      "value": 19907.649550000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL APS",
       "account": "Impostos Venda",
-      "value": 3404.961775
+      "value": 19907.649550000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All BU",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153447.02419999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "01 - SVG",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153447.02419999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "TOTAL PLT",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153447.02419999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Total Venda",
-      "value": 719805.48
+      "value": 5540837.770000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Total Venda",
-      "value": 1418532.14
+      "value": 11273245.79
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Total Venda",
-      "value": 889451.8200000001
+      "value": 6714895.579999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Total Venda",
-      "value": 757663.99
+      "value": 5656017.570000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Total Venda",
-      "value": 922892.95
+      "value": 7153259.249999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Total Venda",
-      "value": 830049.0900000001
+      "value": 5959805.330000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Total Venda",
-      "value": 1492088.6499999997
+      "value": 11100004.179999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Total Venda",
-      "value": 1391311.17
+      "value": 10345903.79
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Total Venda",
-      "value": 1302458.8
+      "value": 9227003.15
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Total Venda",
-      "value": 1137942.15
+      "value": 8385119.130000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Total Venda",
-      "value": 1507832.23
+      "value": 10230482.599999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Total Venda",
-      "value": 1505667.7399999998
+      "value": 9926836.07
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Total Venda",
-      "value": 1087915.4100000001
+      "value": 7925101.220000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Total Venda",
-      "value": 1230366.8399999999
+      "value": 8293463.61
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Total Venda",
-      "value": 1924029.8
+      "value": 13153989.110000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Total Venda",
-      "value": 2066368.6
+      "value": 14753342.09
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Total Venda",
-      "value": 1349898.52
+      "value": 9499448.219999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Total Venda",
-      "value": 2004043.9500000002
+      "value": 13773427.570000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Total Venda",
-      "value": 1130463.76
+      "value": 7795637.649999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Total Venda",
-      "value": 2392747.23
+      "value": 17833697.489999995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Total Venda",
-      "value": 1328013.83
+      "value": 9399233.080000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Total Venda",
-      "value": 976590.8399999999
+      "value": 7238743.38
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Total Venda",
-      "value": 1106507.45
+      "value": 8286536.140000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Total Venda",
-      "value": 818951.28
+      "value": 6231407.46
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Total Venda",
-      "value": 720528.23
+      "value": 5375341.569999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Total Venda",
-      "value": 1169555.41
+      "value": 8553674.09
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Total Venda",
-      "value": 945433.4
+      "value": 7118972.650000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Total Venda",
-      "value": 1071238.55
+      "value": 7170446.360000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Total Venda",
-      "value": 1649886.1300000001
+      "value": 11282108.86
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Total Venda",
-      "value": 1581888.51
+      "value": 12018344.710000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Total Venda",
-      "value": 926494.18
+      "value": 6904640.17
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Total Venda",
-      "value": 1164180.1
+      "value": 8224305.830000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Total Venda",
-      "value": 1774064.7199999997
+      "value": 12108979.450000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Qtd Venda",
-      "value": 82666.908
+      "value": 630449.7540000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Qtd Venda",
-      "value": 151197.728
+      "value": 1164620.191
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Qtd Venda",
-      "value": 104016.002
+      "value": 777062.7100000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Qtd Venda",
-      "value": 89628.54800000001
+      "value": 656500.976
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Qtd Venda",
-      "value": 106906.955
+      "value": 794511.5700000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Qtd Venda",
-      "value": 94491.234
+      "value": 666692.0349999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Qtd Venda",
-      "value": 167089.65
+      "value": 1221021.236
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Qtd Venda",
-      "value": 149760.96399999998
+      "value": 1091378.892
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Qtd Venda",
-      "value": 150616.33299999998
+      "value": 1033510.6289999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Qtd Venda",
-      "value": 121452.263
+      "value": 879296.6720000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Qtd Venda",
-      "value": 157864.562
+      "value": 1068036.7719999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Qtd Venda",
-      "value": 168494.059
+      "value": 1114168.785
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Qtd Venda",
-      "value": 120542.28199999999
+      "value": 860163.396
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Qtd Venda",
-      "value": 138001.751
+      "value": 939447.6780000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Qtd Venda",
-      "value": 217271.463
+      "value": 1453924.829
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Qtd Venda",
-      "value": 224927.44300000003
+      "value": 1578377.5999999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Qtd Venda",
-      "value": 142975.812
+      "value": 996816.5489999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Qtd Venda",
-      "value": 220887.10400000002
+      "value": 1510953.557
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Qtd Venda",
-      "value": 128741.527
+      "value": 878301.639
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Qtd Venda",
-      "value": 238673.148
+      "value": 1747771.5580000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Qtd Venda",
-      "value": 144185.814
+      "value": 1025485.5860000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Qtd Venda",
-      "value": 106771.803
+      "value": 775248.7259999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Qtd Venda",
-      "value": 123952.29400000001
+      "value": 927523.4579999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Qtd Venda",
-      "value": 92366.71600000001
+      "value": 692578.03
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Qtd Venda",
-      "value": 76924.394
+      "value": 574524.2500000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Qtd Venda",
-      "value": 124517.31499999999
+      "value": 907989.6250000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Qtd Venda",
-      "value": 109800.98300000001
+      "value": 818344.0129999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Qtd Venda",
-      "value": 119922.14100000002
+      "value": 783068.851
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Qtd Venda",
-      "value": 183109.31699999998
+      "value": 1257035.3310000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Qtd Venda",
-      "value": 174694.284
+      "value": 1296024.0860000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Qtd Venda",
-      "value": 108172.39199999999
+      "value": 796964.527
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Qtd Venda",
-      "value": 132704.113
+      "value": 930730.2989999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Qtd Venda",
-      "value": 180350.113
+      "value": 1223090.266
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Lucratividade Total",
-      "value": 160417.666026
+      "value": 1207395.398661
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Lucratividade Total",
-      "value": 338366.996428
+      "value": 2663171.221839001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Lucratividade Total",
-      "value": 191747.02403899998
+      "value": 1435186.8075640001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Lucratividade Total",
-      "value": 164708.606217
+      "value": 1200967.2946539999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Lucratividade Total",
-      "value": 209807.784338
+      "value": 1617504.1640039997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Lucratividade Total",
-      "value": 181951.79655900004
+      "value": 1267602.7568169995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Lucratividade Total",
-      "value": 336249.399661
+      "value": 2508587.079892
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Lucratividade Total",
-      "value": 341325.8241669999
+      "value": 2510459.847243
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Lucratividade Total",
-      "value": 294319.710124
+      "value": 2085677.055577
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Lucratividade Total",
-      "value": 275398.393108
+      "value": 2005832.6033780004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Lucratividade Total",
-      "value": 370408.84734299994
+      "value": 2478038.024885
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Lucratividade Total",
-      "value": 338362.175022
+      "value": 2216483.196166001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Lucratividade Total",
-      "value": 254321.07290300002
+      "value": 1821812.3003710005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Lucratividade Total",
-      "value": 274954.38407000003
+      "value": 1802664.439517
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Lucratividade Total",
-      "value": 457067.97117100004
+      "value": 3119599.3051499994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Lucratividade Total",
-      "value": 488543.62875100004
+      "value": 3465449.5535529996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Lucratividade Total",
-      "value": 337415.776403
+      "value": 2380836.6890360005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Lucratividade Total",
-      "value": 456880.21552900004
+      "value": 3056965.1181670004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Lucratividade Total",
-      "value": 264885.551401
+      "value": 1814186.3551879998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Lucratividade Total",
-      "value": 621277.389234
+      "value": 4540848.375774
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Lucratividade Total",
-      "value": 308170.50568199996
+      "value": 2130693.3892670004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Lucratividade Total",
-      "value": 234934.569839
+      "value": 1705780.901963
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Lucratividade Total",
-      "value": 254693.98226399996
+      "value": 1861527.4526510003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Lucratividade Total",
-      "value": 177441.788313
+      "value": 1287796.81076
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Lucratividade Total",
-      "value": 168378.12960300004
+      "value": 1261211.7479440002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Lucratividade Total",
-      "value": 292043.60967400006
+      "value": 2057333.846952
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Lucratividade Total",
-      "value": 219155.07389600002
+      "value": 1583814.5934730005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Lucratividade Total",
-      "value": 245874.41374900003
+      "value": 1618688.962812
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Lucratividade Total",
-      "value": 373849.002327
+      "value": 2509901.1766310004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Lucratividade Total",
-      "value": 372590.64746899996
+      "value": 2787414.682083
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Lucratividade Total",
-      "value": 212589.066624
+      "value": 1528250.0621380003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Lucratividade Total",
-      "value": 260139.71666799998
+      "value": 1840518.3184540002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Lucratividade Total",
-      "value": 429269.74172800005
+      "value": 2821009.039551
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Custo Bruto Produto",
-      "value": 526229.416988
+      "value": 4083524.9485710002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Custo Bruto Produto",
-      "value": 1006388.5748049999
+      "value": 8041294.986812002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Custo Bruto Produto",
-      "value": 657088.376583
+      "value": 4975962.223285998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Custo Bruto Produto",
-      "value": 558465.603987
+      "value": 4201734.226271
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Custo Bruto Produto",
-      "value": 668625.9293440001
+      "value": 5194142.162930001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Custo Bruto Produto",
-      "value": 609974.943949
+      "value": 4422544.125829998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Custo Bruto Produto",
-      "value": 1085870.418915
+      "value": 8070769.600776001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Custo Bruto Produto",
-      "value": 978849.316534
+      "value": 7303852.052708001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Custo Bruto Produto",
-      "value": 948294.7352010001
+      "value": 6713144.885009999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Custo Bruto Produto",
-      "value": 804396.3154559999
+      "value": 5960508.776046999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Custo Bruto Produto",
-      "value": 1058717.092763
+      "value": 7232032.926827998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Custo Bruto Produto",
-      "value": 1096134.349429
+      "value": 7235796.024577998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Custo Bruto Produto",
-      "value": 783355.095219
+      "value": 5739480.504408001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Custo Bruto Produto",
-      "value": 897596.824029
+      "value": 6105043.5915439995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Custo Bruto Produto",
-      "value": 1373428.8300370001
+      "value": 9399268.404426998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Custo Bruto Produto",
-      "value": 1479047.237641
+      "value": 10590041.444674002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Custo Bruto Produto",
-      "value": 939510.8507540001
+      "value": 6626013.838656
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Custo Bruto Produto",
-      "value": 1451500.6568629998
+      "value": 10073835.300677998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Custo Bruto Produto",
-      "value": 811331.0410719999
+      "value": 5611317.322416999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Custo Bruto Produto",
-      "value": 1638038.197757
+      "value": 12335120.856970998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Custo Bruto Produto",
-      "value": 956185.288899
+      "value": 6828192.733867001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Custo Bruto Produto",
-      "value": 688809.2286380001
+      "value": 5156650.311846
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Custo Bruto Produto",
-      "value": 792501.5833909999
+      "value": 6005378.062244001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Custo Bruto Produto",
-      "value": 599218.596068
+      "value": 4579755.899123
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Custo Bruto Produto",
-      "value": 517984.329298
+      "value": 3905735.2979200003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Custo Bruto Produto",
-      "value": 819470.890154
+      "value": 6082881.022086998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Custo Bruto Produto",
-      "value": 678596.47644
+      "value": 5188360.417382
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Custo Bruto Produto",
-      "value": 774064.670055
+      "value": 5210483.442709999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Custo Bruto Produto",
-      "value": 1198360.637481
+      "value": 8245228.428885001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Custo Bruto Produto",
-      "value": 1130787.9073589998
+      "value": 8650582.745375002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Custo Bruto Produto",
-      "value": 667507.371336
+      "value": 5039621.730344
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Custo Bruto Produto",
-      "value": 849837.840859
+      "value": 6000867.279543
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Custo Bruto Produto",
-      "value": 1254429.829093
+      "value": 8698100.809598003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Custo Liquido Produto",
-      "value": 503712.87178
+      "value": 3911808.619722999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Custo Liquido Produto",
-      "value": 960861.7106710001
+      "value": 7667765.001506004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Custo Liquido Produto",
-      "value": 631103.413548
+      "value": 4774264.259920999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Custo Liquido Produto",
-      "value": 537562.4084630001
+      "value": 4034741.7938740007
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Custo Liquido Produto",
-      "value": 641744.6411209999
+      "value": 4981362.710278999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Custo Liquido Produto",
-      "value": 586493.387978
+      "value": 4245890.296617
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Custo Liquido Produto",
-      "value": 1039230.7255289999
+      "value": 7724693.362212
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Custo Liquido Produto",
-      "value": 936624.8244719999
+      "value": 6982979.617092999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Custo Liquido Produto",
-      "value": 910748.453075
+      "value": 6441122.752487999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Custo Liquido Produto",
-      "value": 769855.287633
+      "value": 5708942.43223
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Custo Liquido Produto",
-      "value": 1005727.9252259999
+      "value": 6853718.558652
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Custo Liquido Produto",
-      "value": 1044208.919758
+      "value": 6902406.419354
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Custo Liquido Produto",
-      "value": 751648.8212269999
+      "value": 5501972.559432999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Custo Liquido Produto",
-      "value": 856722.8017289999
+      "value": 5820388.441759999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Custo Liquido Produto",
-      "value": 1312945.5862429999
+      "value": 8969393.653063
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Custo Liquido Produto",
-      "value": 1417361.710091
+      "value": 10139063.462421002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Custo Liquido Produto",
-      "value": 896759.172648
+      "value": 6324370.223186
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Custo Liquido Produto",
-      "value": 1387769.9823659998
+      "value": 9630066.806061998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Custo Liquido Produto",
-      "value": 776692.5822920001
+      "value": 5360371.595333002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Custo Liquido Produto",
-      "value": 1561063.299207
+      "value": 11725641.357822
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Custo Liquido Produto",
-      "value": 915054.6178070001
+      "value": 6529883.833949
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Custo Liquido Produto",
-      "value": 657226.735459
+      "value": 4916646.145548999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Custo Liquido Produto",
-      "value": 756151.313447
+      "value": 5721766.520392001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Custo Liquido Produto",
-      "value": 575285.195782
+      "value": 4419241.213293999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Custo Liquido Produto",
-      "value": 496676.41976
+      "value": 3703001.9448379995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Custo Liquido Produto",
-      "value": 782187.2217890001
+      "value": 5801012.787195999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Custo Liquido Produto",
-      "value": 648697.124091
+      "value": 4950099.124968
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Custo Liquido Produto",
-      "value": 742735.615372
+      "value": 5003227.182164001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Custo Liquido Produto",
-      "value": 1150526.61318
+      "value": 7914310.93728
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Custo Liquido Produto",
-      "value": 1081521.7870190002
+      "value": 8258474.0525670005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Custo Liquido Produto",
-      "value": 638290.4887580001
+      "value": 4806781.622479999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Custo Liquido Produto",
-      "value": 812115.465077
+      "value": 5722846.724723001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Custo Liquido Produto",
-      "value": 1199361.3228690003
+      "value": 8303862.223967001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Promocao de Venda",
-      "value": 333149.37
+      "value": 2647485.89
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Promocao de Venda",
-      "value": 564567.89
+      "value": 4683367.1
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Promocao de Venda",
-      "value": 441624.15
+      "value": 3382624.37
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Promocao de Venda",
-      "value": 372783.25
+      "value": 2870629.0399999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Promocao de Venda",
-      "value": 432989.43999999994
+      "value": 3332088.7600000007
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Promocao de Venda",
-      "value": 395701.01
+      "value": 2916873.8999999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Promocao de Venda",
-      "value": 662131.16
+      "value": 5067849.91
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Promocao de Venda",
-      "value": 558082.34
+      "value": 4280402.0200000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Promocao de Venda",
-      "value": 583295.51
+      "value": 4138549.220000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Promocao de Venda",
-      "value": 464519.8400000001
+      "value": 3540304.28
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Promocao de Venda",
-      "value": 602022.85
+      "value": 4121425.69
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Promocao de Venda",
-      "value": 691965.1499999999
+      "value": 4542217.37
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Promocao de Venda",
-      "value": 482920.47000000003
+      "value": 3543161.9299999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Promocao de Venda",
-      "value": 551351.49
+      "value": 3893385.51
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Promocao de Venda",
-      "value": 793313.0200000001
+      "value": 5355843.080000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Promocao de Venda",
-      "value": 866172.71
+      "value": 6336618.72
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Promocao de Venda",
-      "value": 521210.47
+      "value": 3763800.7600000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Promocao de Venda",
-      "value": 824842.3200000001
+      "value": 6082156.27
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Promocao de Venda",
-      "value": 467451.83
+      "value": 3269826.2
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Promocao de Venda",
-      "value": 804665.72
+      "value": 6642630.589999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Promocao de Venda",
-      "value": 554531.19
+      "value": 4193953.39
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Promocao de Venda",
-      "value": 386734.31
+      "value": 2936501.25
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Promocao de Venda",
-      "value": 469052.69999999995
+      "value": 3733801.150000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Promocao de Venda",
-      "value": 403558.02
+      "value": 3035237.9299999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Promocao de Venda",
-      "value": 312596.96
+      "value": 2531598.2499999995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Promocao de Venda",
-      "value": 437983.97
+      "value": 3513089.8799999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Promocao de Venda",
-      "value": 420718.79000000004
+      "value": 3238234.5100000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Promocao de Venda",
-      "value": 472498.63
+      "value": 3310336.11
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Promocao de Venda",
-      "value": 690649.02
+      "value": 5000902.67
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Promocao de Venda",
-      "value": 626605.92
+      "value": 4889946.369999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Promocao de Venda",
-      "value": 424246.77
+      "value": 3200454.7500000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Promocao de Venda",
-      "value": 539392.31
+      "value": 3719244.160000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Promocao de Venda",
-      "value": 646063.26
+      "value": 4874845.069999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0001",
       "account": "Impostos Venda",
-      "value": 55674.942200000005
+      "value": 421633.7517
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0002",
       "account": "Impostos Venda",
-      "value": 119303.432925
+      "value": 942309.5668499998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0003",
       "account": "Impostos Venda",
-      "value": 66601.38242499999
+      "value": 505444.51257500006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0004",
       "account": "Impostos Venda",
-      "value": 55392.97532500001
+      "value": 420308.4815250001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0005",
       "account": "Impostos Venda",
-      "value": 71340.52455
+      "value": 554392.3757999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0006",
       "account": "Impostos Venda",
-      "value": 61603.90547500001
+      "value": 446312.27662499994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0007",
       "account": "Impostos Venda",
-      "value": 116608.524825
+      "value": 866723.738
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0008",
       "account": "Impostos Venda",
-      "value": 113360.5214
+      "value": 852464.3259
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0009",
       "account": "Impostos Venda",
-      "value": 97390.63682500001
+      "value": 700203.34205
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0010",
       "account": "Impostos Venda",
-      "value": 92688.46927500001
+      "value": 670344.0945000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0011",
       "account": "Impostos Venda",
-      "value": 131695.45745000002
+      "value": 898726.0165499998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0012",
       "account": "Impostos Venda",
-      "value": 123096.64525
+      "value": 807946.4545999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0013",
       "account": "Impostos Venda",
-      "value": 81945.51587499998
+      "value": 601316.360275
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0014",
       "account": "Impostos Venda",
-      "value": 98689.65422499999
+      "value": 670410.7288500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0015",
       "account": "Impostos Venda",
-      "value": 154016.2426
+      "value": 1064996.1519
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0016",
       "account": "Impostos Venda",
-      "value": 160463.26117500002
+      "value": 1148829.0741750002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0017",
       "account": "Impostos Venda",
-      "value": 115723.57097500001
+      "value": 794241.3079250001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0018",
       "account": "Impostos Venda",
-      "value": 159393.752125
+      "value": 1086395.64595
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0019",
       "account": "Impostos Venda",
-      "value": 88885.626325
+      "value": 621079.6996250001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0020",
       "account": "Impostos Venda",
-      "value": 210406.54157499998
+      "value": 1567207.7565499996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0021",
       "account": "Impostos Venda",
-      "value": 104788.706525
+      "value": 738655.8568500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0022",
       "account": "Impostos Venda",
-      "value": 84429.53472499999
+      "value": 616316.3326750001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0023",
       "account": "Impostos Venda",
-      "value": 95662.1543
+      "value": 703242.16705
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0024",
       "account": "Impostos Venda",
-      "value": 66224.295925
+      "value": 524369.4360749999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0025",
       "account": "Impostos Venda",
-      "value": 55473.68065
+      "value": 411127.8773
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0026",
       "account": "Impostos Venda",
-      "value": 95324.57854999999
+      "value": 695327.4559500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0027",
       "account": "Impostos Venda",
-      "value": 77581.20202499999
+      "value": 585058.9317
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0028",
       "account": "Impostos Venda",
-      "value": 82628.5209
+      "value": 548530.2151
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0029",
       "account": "Impostos Venda",
-      "value": 125510.51452499999
+      "value": 857896.7462749999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0030",
       "account": "Impostos Venda",
-      "value": 127776.075525
+      "value": 972455.9754750001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0031",
       "account": "Impostos Venda",
-      "value": 75614.624625
+      "value": 569608.48545
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0032",
       "account": "Impostos Venda",
-      "value": 91924.918275
+      "value": 660940.786925
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0033",
       "account": "Impostos Venda",
-      "value": 145433.655425
+      "value": 984108.1866249999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Total Venda",
-      "value": 972256.27
+      "value": 6942707.519999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Total Venda",
-      "value": 1292440.46
+      "value": 9032191.87
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Total Venda",
-      "value": 837865.0800000001
+      "value": 6341863.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Total Venda",
-      "value": 1014137.91
+      "value": 7304667.259999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Total Venda",
-      "value": 830585.9600000001
+      "value": 6112129.27
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Total Venda",
-      "value": 807297.8099999998
+      "value": 6200149.219999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Total Venda",
-      "value": 1126376.94
+      "value": 8480519.08
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Total Venda",
-      "value": 1225120.87
+      "value": 9406823.669999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Total Venda",
-      "value": 1148739.3900000001
+      "value": 8771230.73
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Total Venda",
-      "value": 1194651.78
+      "value": 8673257.020000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Total Venda",
-      "value": 878935.4700000001
+      "value": 6415069.170000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Total Venda",
-      "value": 779580.6100000001
+      "value": 5890140.7
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Total Venda",
-      "value": 546180.06
+      "value": 4472995.44
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Total Venda",
-      "value": 1355022.32
+      "value": 10426073.509999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Total Venda",
-      "value": 947805.7999999999
+      "value": 6838663.600000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Total Venda",
-      "value": 1019822.81
+      "value": 7712497.530000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Total Venda",
-      "value": 1597805.54
+      "value": 10799987.4
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Total Venda",
-      "value": 878498.9199999999
+      "value": 6585004.77
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Total Venda",
-      "value": 799435.52
+      "value": 5945714.76
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Total Venda",
-      "value": 1401808.27
+      "value": 9958903.409999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Total Venda",
-      "value": 1036811.84
+      "value": 7609324.88
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Total Venda",
-      "value": 982459.51
+      "value": 7328328.909999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Total Venda",
-      "value": 777910.51
+      "value": 5935209.699999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Total Venda",
-      "value": 514131.05
+      "value": 3820797.1799999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Total Venda",
-      "value": 825632.1199999999
+      "value": 6228032.569999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Total Venda",
-      "value": 928540.2199999999
+      "value": 6579252.460000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Total Venda",
-      "value": 898388.35
+      "value": 6669646.83
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Total Venda",
-      "value": 1067261.21
+      "value": 7708387.750000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Total Venda",
-      "value": 1026591.66
+      "value": 8149143.03
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Total Venda",
-      "value": 633310.04
+      "value": 4905237.620000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Total Venda",
-      "value": 732574.77
+      "value": 5323610.590000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Qtd Venda",
-      "value": 107317.89399999999
+      "value": 780075.0800000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Qtd Venda",
-      "value": 142570.481
+      "value": 989860.861
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Qtd Venda",
-      "value": 91598.452
+      "value": 701230.6619999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Qtd Venda",
-      "value": 104942.503
+      "value": 755936.786
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Qtd Venda",
-      "value": 98443.159
+      "value": 699626.781
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Qtd Venda",
-      "value": 89619.758
+      "value": 689809.2270000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Qtd Venda",
-      "value": 130912.46500000001
+      "value": 949832.6930000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Qtd Venda",
-      "value": 139444.743
+      "value": 1048027.1730000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Qtd Venda",
-      "value": 118420.84000000001
+      "value": 907331.9650000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Qtd Venda",
-      "value": 129509.973
+      "value": 941025.3769999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Qtd Venda",
-      "value": 96736.443
+      "value": 686099.9709999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Qtd Venda",
-      "value": 86470.281
+      "value": 642180.7960000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Qtd Venda",
-      "value": 60695.125
+      "value": 498197.551
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Qtd Venda",
-      "value": 128341.386
+      "value": 1004466.1190000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Qtd Venda",
-      "value": 109524.285
+      "value": 776795.738
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Qtd Venda",
-      "value": 112658.872
+      "value": 850139.7419999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Qtd Venda",
-      "value": 169811.43399999995
+      "value": 1131866.7169999995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Qtd Venda",
-      "value": 98263.588
+      "value": 735819.0909999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Qtd Venda",
-      "value": 89354.986
+      "value": 660860.006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Qtd Venda",
-      "value": 147625.066
+      "value": 1070008.8740000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Qtd Venda",
-      "value": 114635.81999999999
+      "value": 846163.732
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Qtd Venda",
-      "value": 109170.04699999999
+      "value": 802529.843
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Qtd Venda",
-      "value": 86656.39
+      "value": 661026.5819999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Qtd Venda",
-      "value": 64773.414000000004
+      "value": 487900.3749999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Qtd Venda",
-      "value": 95600.54400000001
+      "value": 712192.3450000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Qtd Venda",
-      "value": 101246.604
+      "value": 709473.889
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Qtd Venda",
-      "value": 96789.368
+      "value": 711245.722
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Qtd Venda",
-      "value": 122711.21
+      "value": 875372.482
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Qtd Venda",
-      "value": 107367.449
+      "value": 851432.766
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Qtd Venda",
-      "value": 81672.56700000001
+      "value": 614160.894
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Qtd Venda",
-      "value": 84565.948
+      "value": 596967.8799999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Lucratividade Total",
-      "value": 233102.92617999998
+      "value": 1623289.6681520003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Lucratividade Total",
-      "value": 301413.724809
+      "value": 2043105.2245179994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Lucratividade Total",
-      "value": 190644.69914100002
+      "value": 1384363.4020649998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Lucratividade Total",
-      "value": 249439.74781000003
+      "value": 1715465.228875
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Lucratividade Total",
-      "value": 173551.177317
+      "value": 1288867.9366539998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Lucratividade Total",
-      "value": 175585.51227499996
+      "value": 1316496.8824969998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Lucratividade Total",
-      "value": 238497.39261
+      "value": 1722310.9064589997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Lucratividade Total",
-      "value": 261861.32057999997
+      "value": 2005147.9529829996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Lucratividade Total",
-      "value": 288700.46535
+      "value": 2120595.694375
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Lucratividade Total",
-      "value": 283127.42562700005
+      "value": 2015022.1849250004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Lucratividade Total",
-      "value": 197079.22297999996
+      "value": 1441489.7950410002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Lucratividade Total",
-      "value": 182657.48500699998
+      "value": 1319678.625749
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Lucratividade Total",
-      "value": 130389.577851
+      "value": 1009159.975651
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Lucratividade Total",
-      "value": 347007.73784599995
+      "value": 2564022.610454
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Lucratividade Total",
-      "value": 200549.17158699996
+      "value": 1442306.5654570002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Lucratividade Total",
-      "value": 243310.61094000004
+      "value": 1801470.8893099998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Lucratividade Total",
-      "value": 383687.424693
+      "value": 2513754.930079
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Lucratividade Total",
-      "value": 185048.91362900002
+      "value": 1427784.1397390002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Lucratividade Total",
-      "value": 172187.507459
+      "value": 1247244.9850050001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Lucratividade Total",
-      "value": 334305.140328
+      "value": 2335125.8518209998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Lucratividade Total",
-      "value": 240976.158094
+      "value": 1720983.2524090002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Lucratividade Total",
-      "value": 228790.846201
+      "value": 1692148.638819
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Lucratividade Total",
-      "value": 175858.220961
+      "value": 1284862.175842
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Lucratividade Total",
-      "value": 91375.009693
+      "value": 650151.4786119999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Lucratividade Total",
-      "value": 178280.100239
+      "value": 1339230.5197949999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Lucratividade Total",
-      "value": 216711.936857
+      "value": 1517544.608082
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Lucratividade Total",
-      "value": 213826.82715899998
+      "value": 1605166.977806
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Lucratividade Total",
-      "value": 243186.94928099998
+      "value": 1711733.7837820002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Lucratividade Total",
-      "value": 255908.22169600002
+      "value": 1996950.6356530003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Lucratividade Total",
-      "value": 101604.82957999999
+      "value": 724618.337176
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Lucratividade Total",
-      "value": 159708.691887
+      "value": 1155372.9959830001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Custo Bruto Produto",
-      "value": 690932.169951
+      "value": 4987534.760189999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Custo Bruto Produto",
-      "value": 928318.738857
+      "value": 6562718.185792001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Custo Bruto Produto",
-      "value": 605347.0183
+      "value": 4649481.504365001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Custo Bruto Produto",
-      "value": 712004.043962
+      "value": 5227652.467605001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Custo Bruto Produto",
-      "value": 619767.7437479999
+      "value": 4550353.963242001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Custo Bruto Produto",
-      "value": 591191.0598509999
+      "value": 4584035.232489999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Custo Bruto Produto",
-      "value": 835268.546228
+      "value": 6364189.884939998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Custo Bruto Produto",
-      "value": 906947.0658450001
+      "value": 6979456.772363
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Custo Bruto Produto",
-      "value": 798793.7812959999
+      "value": 6203706.427266
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Custo Bruto Produto",
-      "value": 851688.302991
+      "value": 6237352.991970001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Custo Bruto Produto",
-      "value": 637524.0066099999
+      "value": 4653655.047990001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Custo Bruto Produto",
-      "value": 558970.084642
+      "value": 4288650.328868999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Custo Bruto Produto",
-      "value": 387838.429767
+      "value": 3241110.9326720005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Custo Bruto Produto",
-      "value": 932470.4812169999
+      "value": 7307968.470810997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Custo Bruto Produto",
-      "value": 703790.847477
+      "value": 5079104.068208001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Custo Bruto Produto",
-      "value": 726242.7616979999
+      "value": 5531454.461944
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Custo Bruto Produto",
-      "value": 1133601.235654
+      "value": 7751749.695458999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Custo Bruto Produto",
-      "value": 652471.8414
+      "value": 4907191.726257999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Custo Bruto Produto",
-      "value": 589690.1734219999
+      "value": 4429492.004145001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Custo Bruto Produto",
-      "value": 996423.1347139999
+      "value": 7135622.912966001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Custo Bruto Produto",
-      "value": 744436.8485349999
+      "value": 5533277.938218001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Custo Bruto Produto",
-      "value": 705182.134049
+      "value": 5281100.161558
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Custo Bruto Produto",
-      "value": 564910.2543799999
+      "value": 4373678.471675999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Custo Bruto Produto",
-      "value": 400239.8487610001
+      "value": 3009275.7140409998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Custo Bruto Produto",
-      "value": 610126.78857
+      "value": 4606245.492208
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Custo Bruto Produto",
-      "value": 664595.47514
+      "value": 4734723.711174
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Custo Bruto Produto",
-      "value": 639789.342832
+      "value": 4785066.105428
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Custo Bruto Produto",
-      "value": 773855.120782
+      "value": 5636715.851365
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Custo Bruto Produto",
-      "value": 715098.2524280001
+      "value": 5722079.961851001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Custo Bruto Produto",
-      "value": 505457.93896000006
+      "value": 3965934.9385639997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Custo Bruto Produto",
-      "value": 539296.924536
+      "value": 3926358.889242
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Custo Liquido Produto",
-      "value": 660065.393884
+      "value": 4753374.9831759995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Custo Liquido Produto",
-      "value": 888963.8426440001
+      "value": 6281848.461681999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Custo Liquido Produto",
-      "value": 578636.260705
+      "value": 4436312.444962999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Custo Liquido Produto",
-      "value": 677900.899926
+      "value": 4967311.526320001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Custo Liquido Produto",
-      "value": 593423.959588
+      "value": 4359179.294752
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Custo Liquido Produto",
-      "value": 563870.442116
+      "value": 4372871.969445
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Custo Liquido Produto",
-      "value": 801607.643411
+      "value": 6104180.404597001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Custo Liquido Produto",
-      "value": 867950.128264
+      "value": 6685183.239188001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Custo Liquido Produto",
-      "value": 761125.858394
+      "value": 5901309.5566690015
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Custo Liquido Produto",
-      "value": 813185.47216
+      "value": 5952202.461674001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Custo Liquido Produto",
-      "value": 608935.2792730001
+      "value": 4442293.825366999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Custo Liquido Produto",
-      "value": 535236.519365
+      "value": 4103524.6552059995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Custo Liquido Produto",
-      "value": 369579.681433
+      "value": 3082246.445212
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Custo Liquido Produto",
-      "value": 884075.025397
+      "value": 6907234.031958001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Custo Liquido Produto",
-      "value": 673185.978562
+      "value": 4853185.995656
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Custo Liquido Produto",
-      "value": 695116.442926
+      "value": 5293629.051712999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Custo Liquido Produto",
-      "value": 1080225.348825
+      "value": 7378832.088961
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Custo Liquido Produto",
-      "value": 624736.6918220001
+      "value": 4645965.624020999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Custo Liquido Produto",
-      "value": 565040.8251520001
+      "value": 4240812.553394999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Custo Liquido Produto",
-      "value": 952071.4003649999
+      "value": 6802146.371094999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Custo Liquido Produto",
-      "value": 713170.902296
+      "value": 5298675.360864
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Custo Liquido Produto",
-      "value": 676107.7036580001
+      "value": 5066367.2382620005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Custo Liquido Produto",
-      "value": 543124.324251
+      "value": 4201160.831256
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Custo Liquido Produto",
-      "value": 383504.237295
+      "value": 2881832.789078
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Custo Liquido Produto",
-      "value": 586772.321816
+      "value": 4422993.458606999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Custo Liquido Produto",
-      "value": 631732.163875
+      "value": 4505858.585098
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Custo Liquido Produto",
-      "value": 611871.8026119999
+      "value": 4522522.7259639995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Custo Liquido Produto",
-      "value": 740545.576841
+      "value": 5399302.642775
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Custo Liquido Produto",
-      "value": 680834.478553
+      "value": 5441867.869560002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Custo Liquido Produto",
-      "value": 484600.070143
+      "value": 3803923.3773160004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Custo Liquido Produto",
-      "value": 517312.89750900003
+      "value": 3763513.4107460007
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Promocao de Venda",
-      "value": 402240.54000000004
+      "value": 2931101.7300000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Promocao de Venda",
-      "value": 525030.9600000001
+      "value": 3944751.25
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Promocao de Venda",
-      "value": 350524.54
+      "value": 2858192.61
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Promocao de Venda",
-      "value": 368540.32999999996
+      "value": 2966784.23
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Promocao de Venda",
-      "value": 387463.22000000003
+      "value": 2847753.6599999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Promocao de Venda",
-      "value": 349032.20999999996
+      "value": 2775272.84
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Promocao de Venda",
-      "value": 527096.88
+      "value": 4100223.539999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Promocao de Venda",
-      "value": 554282.5900000001
+      "value": 4315099.289999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Promocao de Venda",
-      "value": 437147.06
+      "value": 3546728.0799999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Promocao de Venda",
-      "value": 460471.66000000003
+      "value": 3658613.67
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Promocao de Venda",
-      "value": 350220.67
+      "value": 2567067.7800000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Promocao de Venda",
-      "value": 348744.44
+      "value": 2765717.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Promocao de Venda",
-      "value": 227442.93
+      "value": 1998425.1
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Promocao de Venda",
-      "value": 433425.38999999996
+      "value": 3800194.41
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Promocao de Venda",
-      "value": 420272.38
+      "value": 3111409.7
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Promocao de Venda",
-      "value": 422199.49
+      "value": 3320361.4299999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Promocao de Venda",
-      "value": 634041.3700000001
+      "value": 4419003.979999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Promocao de Venda",
-      "value": 386212.37000000005
+      "value": 3103125.1500000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Promocao de Venda",
-      "value": 395257.30999999994
+      "value": 3027222.6
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Promocao de Venda",
-      "value": 504387.13
+      "value": 3913895.72
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Promocao de Venda",
-      "value": 419358.32000000007
+      "value": 3228302.13
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Promocao de Venda",
-      "value": 402436.25999999995
+      "value": 3248807.3200000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Promocao de Venda",
-      "value": 347428.57999999996
+      "value": 2705565.3
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Promocao de Venda",
-      "value": 260751.61
+      "value": 1975136.8700000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Promocao de Venda",
-      "value": 386364.11999999994
+      "value": 2967798.3899999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Promocao de Venda",
-      "value": 367060.23000000004
+      "value": 2770070.8400000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Promocao de Venda",
-      "value": 382881.06999999995
+      "value": 2938203.59
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Promocao de Venda",
-      "value": 469145.9
+      "value": 3474654.73
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Promocao de Venda",
-      "value": 394838.67000000004
+      "value": 3328856.26
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Promocao de Venda",
-      "value": 336506.46
+      "value": 2738757.480000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Promocao de Venda",
-      "value": 335753.37
+      "value": 2448160.1599999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0034",
       "account": "Impostos Venda",
-      "value": 79087.94995000001
+      "value": 566042.86875
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0035",
       "account": "Impostos Venda",
-      "value": 102062.892575
+      "value": 707238.1839000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0036",
       "account": "Impostos Venda",
-      "value": 68584.12017499999
+      "value": 521187.153125
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0037",
       "account": "Impostos Venda",
-      "value": 86797.26227500002
+      "value": 621890.5049
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0038",
       "account": "Impostos Venda",
-      "value": 63610.823124999995
+      "value": 464082.03875
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0039",
       "account": "Impostos Venda",
-      "value": 67841.855625
+      "value": 510780.36822500004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0040",
       "account": "Impostos Venda",
-      "value": 86271.90400000001
+      "value": 654027.7691250002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0041",
       "account": "Impostos Venda",
-      "value": 95309.421175
+      "value": 716492.478
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0042",
       "account": "Impostos Venda",
-      "value": 98913.066275
+      "value": 749325.4790500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0043",
       "account": "Impostos Venda",
-      "value": 98338.88222500001
+      "value": 706032.3735499999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0044",
       "account": "Impostos Venda",
-      "value": 72920.967775
+      "value": 531285.549775
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0045",
       "account": "Impostos Venda",
-      "value": 61686.605650000005
+      "value": 466937.41917499993
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0046",
       "account": "Impostos Venda",
-      "value": 46210.800724999994
+      "value": 381589.0192
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0047",
       "account": "Impostos Venda",
-      "value": 123939.55677499999
+      "value": 954816.8677499999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0048",
       "account": "Impostos Venda",
-      "value": 74070.649875
+      "value": 543171.0390499999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0049",
       "account": "Impostos Venda",
-      "value": 81395.75615
+      "value": 617397.5890749998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0050",
       "account": "Impostos Venda",
-      "value": 133892.7665
+      "value": 907400.3811249998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0051",
       "account": "Impostos Venda",
-      "value": 68713.314575
+      "value": 511255.00635
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0052",
       "account": "Impostos Venda",
-      "value": 62207.18740000001
+      "value": 457657.221725
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0053",
       "account": "Impostos Venda",
-      "value": 115431.729325
+      "value": 821631.1871749997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0054",
       "account": "Impostos Venda",
-      "value": 82664.779625
+      "value": 589666.266875
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0055",
       "account": "Impostos Venda",
-      "value": 77560.96017499999
+      "value": 569813.03315
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0056",
       "account": "Impostos Venda",
-      "value": 58927.964799999994
+      "value": 449186.6930249999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0057",
       "account": "Impostos Venda",
-      "value": 39251.803025
+      "value": 288812.91242500005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0058",
       "account": "Impostos Venda",
-      "value": 60579.697975
+      "value": 465808.59175
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0059",
       "account": "Impostos Venda",
-      "value": 80096.11929999999
+      "value": 555849.267
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0060",
       "account": "Impostos Venda",
-      "value": 72689.72024999998
+      "value": 541957.1263000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0061",
       "account": "Impostos Venda",
-      "value": 83528.6839
+      "value": 597351.3236
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0062",
       "account": "Impostos Venda",
-      "value": 89848.959775
+      "value": 710324.5248750001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0063",
       "account": "Impostos Venda",
-      "value": 47105.1403
+      "value": 376695.90557500004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "SVG0065",
       "account": "Impostos Venda",
-      "value": 55553.180625
+      "value": 404724.183375
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Total Venda",
-      "value": 1027315.3900000001
+      "value": 10162058.96
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Total Venda",
-      "value": 1308200.81
+      "value": 12419582.479999995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Total Venda",
-      "value": 1917490.08
+      "value": 14840872.649999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Total Venda",
-      "value": 2068072.02
+      "value": 14888471.200000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Total Venda",
-      "value": 1662364.3800000004
+      "value": 13226416.629999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Total Venda",
-      "value": 1265814.9700000002
+      "value": 13151208.950000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Total Venda",
-      "value": 2121620.5
+      "value": 12422882.26
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Total Venda",
-      "value": 1291548.78
+      "value": 11838547.57
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Total Venda",
-      "value": 842538.89
+      "value": 8650314.72
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Total Venda",
-      "value": 1046653.5
+      "value": 1.49
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Total Venda",
-      "value": 125924.98000000001
+      "value": 628353.49
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Total Venda",
-      "value": 137073.21999999997
+      "value": 903389.2399999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Total Venda",
-      "value": 21072.190000000002
+      "value": 162052.68000000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Total Venda",
-      "value": 3429.0
+      "value": 284749.78
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Total Venda",
-      "value": 3126.6
+      "value": 80481.68
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Total Venda",
-      "value": 488793.48
+      "value": 3550351.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Total Venda",
-      "value": 270782.83
+      "value": 2051310.3599999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Total Venda",
-      "value": 208096.3
+      "value": 1432748.8900000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Total Venda",
-      "value": 265685.65
+      "value": 1713056.4399999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Total Venda",
-      "value": 219691.11000000002
+      "value": 1336552.07
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Total Venda",
-      "value": 156954.12
+      "value": 1027157.6400000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Qtd Venda",
-      "value": 142733.394
+      "value": 1758500.6799999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Qtd Venda",
-      "value": 200880.82
+      "value": 2080696.606
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Qtd Venda",
-      "value": 277278.85199999996
+      "value": 2484087.971
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Qtd Venda",
-      "value": 301660.0
+      "value": 2251142.909
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Qtd Venda",
-      "value": 258190.87699999998
+      "value": 2347670.726
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Qtd Venda",
-      "value": 190461.96300000002
+      "value": 2583498.5490000006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Qtd Venda",
-      "value": 278442.646
+      "value": 1897552.0650000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Qtd Venda",
-      "value": 189568.105
+      "value": 2010780.1090000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Qtd Venda",
-      "value": 132999.21899999998
+      "value": 1595120.6539999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Qtd Venda",
-      "value": 148081.52300000002
+      "value": 1.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Qtd Venda",
-      "value": 24716.254999999997
+      "value": 103847.083
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Qtd Venda",
-      "value": 25181.556
+      "value": 131106.238
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Qtd Venda",
-      "value": 3967.0
+      "value": 32067.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Qtd Venda",
-      "value": 1905.0
+      "value": 38518.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Qtd Venda",
-      "value": 1737.0
+      "value": 21002.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Qtd Venda",
-      "value": 90953.826
+      "value": 651947.3250000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Qtd Venda",
-      "value": 50366.57200000001
+      "value": 394775.2460000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Qtd Venda",
-      "value": 37856.843
+      "value": 262571.95600000006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Qtd Venda",
-      "value": 48043.727
+      "value": 314179.846
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Qtd Venda",
-      "value": 43565.938
+      "value": 268771.5
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Qtd Venda",
-      "value": 30656.794
+      "value": 203672.431
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Lucratividade Total",
-      "value": 154209.50703699997
+      "value": 1292374.1790360003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Lucratividade Total",
-      "value": 189789.55422
+      "value": 1571886.413603
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Lucratividade Total",
-      "value": 289403.838904
+      "value": 2005741.853061
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Lucratividade Total",
-      "value": 317887.52821300004
+      "value": 2125321.452851
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Lucratividade Total",
-      "value": 214956.00973700004
+      "value": 1554451.110705
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Lucratividade Total",
-      "value": 160987.55797599998
+      "value": 1259058.4883740002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Lucratividade Total",
-      "value": 266808.790204
+      "value": 1719730.8404269998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Lucratividade Total",
-      "value": 170555.048748
+      "value": 1572319.7016850002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Lucratividade Total",
-      "value": 111488.598755
+      "value": 985778.666058
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Lucratividade Total",
-      "value": 122157.493312
+      "value": 0.345755
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Lucratividade Total",
-      "value": 23846.628313
+      "value": 135082.044659
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Lucratividade Total",
-      "value": 34801.817731
+      "value": 237504.22843400005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Lucratividade Total",
-      "value": 3443.816971
+      "value": 24933.226645999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Lucratividade Total",
-      "value": -4308.91426
+      "value": -81876.267063
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Lucratividade Total",
-      "value": -3995.14274
+      "value": -16074.819806000007
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Lucratividade Total",
-      "value": 60794.12341199999
+      "value": 399142.240987
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Lucratividade Total",
-      "value": 33996.007281
+      "value": 212780.42569999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Lucratividade Total",
-      "value": 26116.796811
+      "value": 161713.70607799996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Lucratividade Total",
-      "value": 35037.310673
+      "value": 208603.144583
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Lucratividade Total",
-      "value": 37378.31776500001
+      "value": 184058.73259899998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Lucratividade Total",
-      "value": 23808.505307
+      "value": 130137.713815
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Custo Bruto Produto",
-      "value": 835050.100812
+      "value": 8562362.475671997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Custo Bruto Produto",
-      "value": 1068825.099424
+      "value": 10484207.894448997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Custo Bruto Produto",
-      "value": 1555432.5147449998
+      "value": 12355144.688789
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Custo Bruto Produto",
-      "value": 1668860.739468
+      "value": 12214775.678322999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Custo Bruto Produto",
-      "value": 1390407.0201690001
+      "value": 11289885.582273997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Custo Bruto Produto",
-      "value": 1060678.558335
+      "value": 11617383.903346002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Custo Bruto Produto",
-      "value": 1787303.214463
+      "value": 10268768.182169998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Custo Bruto Produto",
-      "value": 1070848.608933
+      "value": 9993308.005740002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Custo Bruto Produto",
-      "value": 697747.2264779999
+      "value": 7484710.844074999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Custo Bruto Produto",
-      "value": 883570.8516599999
+      "value": 1.00642
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Custo Bruto Produto",
-      "value": 99708.78203899998
+      "value": 477104.8015250001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Custo Bruto Produto",
-      "value": 95737.63917699999
+      "value": 618559.3330900001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Custo Bruto Produto",
-      "value": 17267.822924999997
+      "value": 134647.442389
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Custo Bruto Produto",
-      "value": 8062.25718
+      "value": 402076.516358
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Custo Bruto Produto",
-      "value": 7422.477183
+      "value": 97241.18963200001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Custo Bruto Produto",
-      "value": 427607.162975
+      "value": 3147289.933321
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Custo Bruto Produto",
-      "value": 236587.766595
+      "value": 1836993.8660039997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Custo Bruto Produto",
-      "value": 181893.260564
+      "value": 1270336.8163199998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Custo Bruto Produto",
-      "value": 230484.121475
+      "value": 1503449.4875190002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Custo Bruto Produto",
-      "value": 182128.379159
+      "value": 1151938.9678709998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Custo Bruto Produto",
-      "value": 132981.96842699999
+      "value": 896297.260161
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Custo Liquido Produto",
-      "value": 788755.532867
+      "value": 8133938.501853
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Custo Liquido Produto",
-      "value": 1013083.070136
+      "value": 9971529.135825
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Custo Liquido Produto",
-      "value": 1469197.122129
+      "value": 11730906.191774998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Custo Liquido Produto",
-      "value": 1571120.51755
+      "value": 11483274.450001001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Custo Liquido Produto",
-      "value": 1317500.083797
+      "value": 10757219.241453003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Custo Liquido Produto",
-      "value": 1001024.3422290001
+      "value": 11072407.510148998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Custo Liquido Produto",
-      "value": 1674689.7288270004
+      "value": 9685588.842474999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Custo Liquido Produto",
-      "value": 1008041.485258
+      "value": 9366417.011826001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Custo Liquido Produto",
-      "value": 661363.678954
+      "value": 7043272.3401029995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Custo Liquido Produto",
-      "value": 835597.637969
+      "value": 1.00642
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Custo Liquido Produto",
-      "value": 98341.613363
+      "value": 462265.390073
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Custo Liquido Produto",
-      "value": 93404.79917
+      "value": 595989.8679090001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Custo Liquido Produto",
-      "value": 17057.319604
+      "value": 133154.47182900002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Custo Liquido Produto",
-      "value": 7497.87426
+      "value": 332963.14863799996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Custo Liquido Produto",
-      "value": 6902.87274
+      "value": 90422.004931
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Custo Liquido Produto",
-      "value": 426884.97693800007
+      "value": 3141314.1000880008
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Custo Liquido Produto",
-      "value": 236176.32822000002
+      "value": 1835137.400329
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Custo Liquido Produto",
-      "value": 181746.88046400002
+      "value": 1269193.7727740002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Custo Liquido Produto",
-      "value": 230205.603277
+      "value": 1502280.3084180001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Custo Liquido Produto",
-      "value": 181763.281635
+      "value": 1151356.303302
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Custo Liquido Produto",
-      "value": 132690.396443
+      "value": 895550.9017870002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Promocao de Venda",
-      "value": 404408.5
+      "value": 5445765.38
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Promocao de Venda",
-      "value": 474173.34
+      "value": 6186055.239999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Promocao de Venda",
-      "value": 669851.8600000001
+      "value": 7291868.810000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Promocao de Venda",
-      "value": 716750.78
+      "value": 6642567.180000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Promocao de Venda",
-      "value": 612176.8
+      "value": 7688546.240000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Promocao de Venda",
-      "value": 603965.96
+      "value": 7908392.750000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Promocao de Venda",
-      "value": 625780.8899999999
+      "value": 5952025.8999999985
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Promocao de Venda",
-      "value": 527385.96
+      "value": 6351171.03
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Promocao de Venda",
-      "value": 347092.80999999994
-    },
-    {
-      "scenario": "Real/Trabalho",
-      "col": "PLT0011",
-      "account": "Promocao de Venda",
-      "value": 441030.82
+      "value": 5534430.08
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Promocao de Venda",
-      "value": 77292.03
+      "value": 261521.72000000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Promocao de Venda",
-      "value": 51935.44
+      "value": 206246.09999999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Promocao de Venda",
-      "value": 5587.01
+      "value": 48636.380000000005
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "CDS0001",
+      "account": "Promocao de Venda",
+      "value": 207911.2
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Promocao de Venda",
-      "value": 3121.7999999999997
+      "value": 4525.5
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Promocao de Venda",
-      "value": 2675.9
+      "value": 5795.900000000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Promocao de Venda",
-      "value": 763.5
+      "value": 522.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Promocao de Venda",
-      "value": 1521.9
+      "value": 4880.299999999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Promocao de Venda",
-      "value": 2083.5
+      "value": 2041.7999999999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Promocao de Venda",
-      "value": 1718.4
+      "value": 3273.2999999999997
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Impostos Venda",
-      "value": 84350.35010000001
+      "value": 735746.27915
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Impostos Venda",
-      "value": 105328.18565
+      "value": 876166.9306249999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Impostos Venda",
-      "value": 158889.11897500002
+      "value": 1104224.6052249998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Impostos Venda",
-      "value": 179063.97425
+      "value": 1279875.2972249996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Impostos Venda",
-      "value": 129908.286475
+      "value": 914746.2778749998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Impostos Venda",
-      "value": 103803.06979999998
+      "value": 819742.9515499998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Impostos Venda",
-      "value": 180121.980975
+      "value": 1017562.57715
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Impostos Venda",
-      "value": 112952.24600000003
+      "value": 899810.85655
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Impostos Venda",
-      "value": 69686.61230000001
+      "value": 621263.7138749999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0011",
       "account": "Impostos Venda",
-      "value": 88898.36872500001
+      "value": 0.137825
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0001",
       "account": "Impostos Venda",
-      "value": 3736.738325
+      "value": 31006.0553
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0002",
       "account": "Impostos Venda",
-      "value": 8866.6031
+      "value": 69895.14367500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PRT0003",
       "account": "Impostos Venda",
-      "value": 571.053425
+      "value": 3964.981525
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0001",
       "account": "Impostos Venda",
-      "value": 240.04
+      "value": 33662.898425
     },
     {
       "scenario": "Real/Trabalho",
       "col": "CDS0002",
       "account": "Impostos Venda",
-      "value": 218.87
+      "value": 6134.494875
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0001",
       "account": "Impostos Venda",
-      "value": 1114.37965
+      "value": 9894.658924999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0002",
       "account": "Impostos Venda",
-      "value": 610.4945
+      "value": 3392.5339749999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0003",
       "account": "Impostos Venda",
-      "value": 232.622725
+      "value": 1841.41115
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0004",
       "account": "Impostos Venda",
-      "value": 442.73605
+      "value": 2172.987
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0005",
       "account": "Impostos Venda",
-      "value": 549.5106000000001
+      "value": 1137.0341
     },
     {
       "scenario": "Real/Trabalho",
       "col": "APS0006",
       "account": "Impostos Venda",
-      "value": 455.21824999999995
+      "value": 1469.0243999999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0001",
       "account": "Comissao",
-      "value": 996.7714000000001
+      "value": 16409.844800000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0002",
       "account": "Comissao",
-      "value": 837.6682000000001
+      "value": 22670.898799999995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0003",
       "account": "Comissao",
-      "value": 990.526
+      "value": 14671.749500000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0004",
       "account": "Comissao",
-      "value": 446.90079999999995
+      "value": 7467.998299999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0005",
       "account": "Comissao",
-      "value": 2143.8498
+      "value": 19657.387600000002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0006",
       "account": "Comissao",
-      "value": 978.8448000000001
+      "value": 35877.3426
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0007",
       "account": "Comissao",
-      "value": 5126.161400000002
+      "value": 5757.9596
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0009",
       "account": "Comissao",
-      "value": 566.4712000000001
+      "value": 12327.581400000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "PLT0010",
       "account": "Comissao",
-      "value": 559.9350999999999
-    },
-    {
-      "scenario": "Real/Trabalho",
-      "col": "PLT0011",
-      "account": "Comissao",
-      "value": 489.0946
+      "value": 18606.261599999994
     }
   ],
   "por_canal": [
@@ -4170,211 +5400,223 @@
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Total Venda",
-      "value": 85078789.69999999
+      "value": 611499530.7599998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Total Venda",
-      "value": 515657.48
+      "value": 2916701.7900000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Total Venda",
-      "value": 1817486.19
+      "value": 25797951.37999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Total Venda",
-      "value": 6555.6
+      "value": 365231.46
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Total Venda",
-      "value": 1406601.85
+      "value": 11212956.16
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Qtd Venda",
-      "value": 9920095.073
+      "value": 70624730.60899998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Qtd Venda",
-      "value": 62705.939
+      "value": 360606.63800000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Qtd Venda",
-      "value": 299467.686
+      "value": 6428633.166999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Qtd Venda",
-      "value": 3642.0
+      "value": 59520.0
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Qtd Venda",
-      "value": 164465.722
+      "value": 1417291.2760000005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Lucratividade Total",
-      "value": 18532348.822417
+      "value": 131307831.65855801
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Lucratividade Total",
-      "value": 102034.39326499999
+      "value": 509570.03760300006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Lucratividade Total",
-      "value": 115471.87724599999
+      "value": 1521646.2374010002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Lucratividade Total",
-      "value": -8304.056999999999
+      "value": -97951.086869
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Lucratividade Total",
-      "value": 313527.594439
+      "value": 2370246.0073769996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Custo Bruto Produto",
-      "value": 62542479.22535999
+      "value": 452242853.08457595
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Custo Bruto Produto",
-      "value": 388556.758823
+      "value": 2271935.7619270002
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Custo Bruto Produto",
-      "value": 1686373.6146610002
+      "value": 24176596.203806005
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Custo Bruto Produto",
-      "value": 15484.734363
+      "value": 499317.70599
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Custo Bruto Produto",
-      "value": 1028580.091979
+      "value": 8369986.578365
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Custo Liquido Produto",
-      "value": 59743083.624593
+      "value": 431380899.02569395
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Custo Liquido Produto",
-      "value": 370044.51956000004
+      "value": 2166869.3363310006
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Custo Liquido Produto",
-      "value": 1594104.641431
+      "value": 23321902.807154007
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Custo Liquido Produto",
-      "value": 14400.747
+      "value": 423385.15356899996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Custo Liquido Produto",
-      "value": 980589.631774
+      "value": 7984907.090182
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Promocao de Venda",
-      "value": 34703944.27
+      "value": 263743596.86000004
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Promocao de Venda",
-      "value": 145019.78
+      "value": 940404.4400000003
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Promocao de Venda",
-      "value": 688956.52
+      "value": 20931359.879999995
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "C04",
+      "account": "Promocao de Venda",
+      "value": 207911.2
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Promocao de Venda",
-      "value": 417346.53
+      "value": 4307547.37
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C01",
       "account": "Impostos Venda",
-      "value": 6803357.25385
+      "value": 48810800.081775
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C02",
       "account": "Impostos Venda",
-      "value": 43578.567200000005
+      "value": 240262.416275
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Impostos Venda",
-      "value": 107909.67132499999
+      "value": 954402.3354499998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C04",
       "account": "Impostos Venda",
-      "value": 458.90999999999997
+      "value": 39797.393299999996
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C09",
       "account": "Impostos Venda",
-      "value": 112484.624175
+      "value": 857803.0646999998
+    },
+    {
+      "scenario": "Real/Trabalho",
+      "col": "C01",
+      "account": "Comissao",
+      "value": 113.37989999999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "C03",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153333.64429999999
     }
   ],
   "por_categoria": [
@@ -4382,181 +5624,181 @@
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Total Venda",
-      "value": 88825090.82
+      "value": 651792371.5500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Total Venda",
-      "value": 88825090.82
+      "value": 651792371.5500001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Total Venda",
-      "value": 34381356.81
+      "value": 260778296.24
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Total Venda",
-      "value": 37954991.43
+      "value": 265996818.51
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Qtd Venda",
-      "value": 10450376.42
+      "value": 78890781.69
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Qtd Venda",
-      "value": 10450376.42
+      "value": 78890781.69
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Qtd Venda",
-      "value": 2856996.55
+      "value": 21066779.196
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Qtd Venda",
-      "value": 5110883.96
+      "value": 36370678.599999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Lucratividade Total",
-      "value": 19055078.630366996
+      "value": 135611342.85406998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Lucratividade Total",
-      "value": 19055078.630366996
+      "value": 135611342.85406998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Lucratividade Total",
-      "value": 8810281.608762
+      "value": 67518321.64142899
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Lucratividade Total",
-      "value": 7948311.8569600005
+      "value": 52235589.91050399
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Custo Bruto Produto",
-      "value": 65661474.425186
+      "value": 487560689.334664
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Custo Bruto Produto",
-      "value": 65661474.425186
+      "value": 487560689.334664
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Custo Bruto Produto",
-      "value": 24057318.358316
+      "value": 181634448.82015502
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Custo Bruto Produto",
-      "value": 27963313.770653
+      "value": 200092164.49338603
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Custo Liquido Produto",
-      "value": 62702223.164358005
+      "value": 465277963.41293
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Custo Liquido Produto",
-      "value": 62702223.164358005
+      "value": 465277963.41293
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Custo Liquido Produto",
-      "value": 23294544.593163
+      "value": 175721002.91534102
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Custo Liquido Produto",
-      "value": 26452657.82119
+      "value": 188877910.490181
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Promocao de Venda",
-      "value": 35955267.1
+      "value": 290130819.74999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Promocao de Venda",
-      "value": 35955267.1
+      "value": 290130819.74999994
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Promocao de Venda",
-      "value": 13965010.809999999
+      "value": 115623549.97000001
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Promocao de Venda",
-      "value": 16420939.09
+      "value": 114761092.96999998
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Impostos Venda",
-      "value": 7067789.02655
+      "value": 50903065.2915
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Impostos Venda",
-      "value": 7067789.02655
+      "value": 50903065.2915
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7384",
       "account": "Impostos Venda",
-      "value": 2276530.609275
+      "value": 17538971.691175
     },
     {
       "scenario": "Real/Trabalho",
       "col": "N01_7756",
       "account": "Impostos Venda",
-      "value": 3554021.75185
+      "value": 24883318.109324995
     },
     {
       "scenario": "Real/Trabalho",
       "col": "Total Categoria",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153447.02419999999
     },
     {
       "scenario": "Real/Trabalho",
       "col": "All Categoria",
       "account": "Comissao",
-      "value": 13136.223300000001
+      "value": 153447.02419999999
     }
   ]
 }

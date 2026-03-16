@@ -1,6 +1,6 @@
 {
   "opening_balance": 135000000,
-  "budget_weight": 0.5700000000000001,
+  "budget_weight": 1,
   "collection": {
     "pix_cash_pct": 0.6,
     "card_pct": 0.3,
