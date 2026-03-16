@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Bar } from 'react-chartjs-2'
+import D3BarChart from './charts/D3BarChart'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const isReal = (s) => s === 'Real/Trabalho'
@@ -172,7 +172,11 @@ export default function VendasDiaDashboard() {
     const dias = (raw.por_dia ?? [])
       .filter(r => isReal(r.scenario) && r.value > 0)
       .map(r => parseInt(r.col, 10))
-    return dias.length ? Math.max(...dias) : diaR
+    const maxFromData = dias.length ? Math.max(...dias) : diaR
+    // Cap at dia_realizado — the user-declared "realised up to" day.
+    // This prevents completed past months (all 31 days present) from
+    // overriding an intentional point-in-time cutoff (e.g. --dia 15).
+    return diaR > 0 ? Math.min(maxFromData, diaR) : maxFromData
   }, [raw, diaR])
 
   const hasOrc = useMemo(() =>
@@ -217,7 +221,7 @@ export default function VendasDiaDashboard() {
       if (isReal(r.scenario)) realByDay[r.col] = (realByDay[r.col]||0) + r.value
       if (isOrc(r.scenario))  orcByDay[r.col]  = (orcByDay[r.col] ||0) + r.value
     })
-    const DAYS = Array.from({length:31},(_,i)=>String(i+1))
+    const DAYS = Array.from({length: diaMax > 0 ? diaMax : 31},(_,i)=>String(i+1))
     const datasets = [{
       label: 'Realizado',
       data: DAYS.map(d => realByDay[d]??null),
@@ -336,22 +340,7 @@ export default function VendasDiaDashboard() {
         </div>
         {dailyChart && (
           <div style={{height:280}}>
-            <Bar data={dailyChart} options={{
-              responsive:true, maintainAspectRatio:false,
-              plugins:{
-                legend:{display:hasOrc,position:'top',labels:{color:'#64748b',boxWidth:12}},
-                tooltip:{callbacks:{
-                  label:(ctx)=>`${ctx.dataset.label}: ${fmtM(ctx.raw)}`,
-                  title:(items)=>`Dia ${items[0].label} · ${mesR} ${anoR}`,
-                }},
-              },
-              scales:{
-                x:{grid:{display:false}, ticks:{color:'#94a3b8',font:{size:10}},
-                   title:{display:true,text:`Dia — ${mesR} ${anoR}`,color:'#94a3b8',font:{size:11}}},
-                y:{beginAtZero:true, grid:{color:'#e2e8f0'},
-                   ticks:{color:'#64748b', callback:v=>v>=1e6?`${(v/1e6).toFixed(0)}M`:v>=1e3?`${(v/1e3).toFixed(0)}k`:v}},
-              },
-            }}/>
+            <D3BarChart labels={dailyChart.labels} datasets={dailyChart.datasets} />
           </div>
         )}
       </div>

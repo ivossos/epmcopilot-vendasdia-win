@@ -1,4 +1,41 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
+
+// ── Opções de filtro (Canal e Categoria) ──────────────────────────────────────
+
+const CANAL_OPTIONS = [
+  { value: 'Total Canal',         label: 'Total Canal' },
+  { value: 'C01',                 label: 'C01 — Lojas' },
+  { value: 'C02',                 label: 'C02 — E-Commerce' },
+  { value: 'C03',                 label: 'C03 — Televendas' },
+  { value: 'C04',                 label: 'C04 — Vendas Externas' },
+  { value: 'C05',                 label: 'C05 — Administrativo' },
+  { value: 'C06',                 label: 'C06 — Logístico' },
+  { value: 'C07',                 label: 'C07 — Manutenção' },
+  { value: 'C08',                 label: 'C08 — Rappi' },
+  { value: 'C09',                 label: 'C09 — iFood' },
+  { value: 'C10',                 label: 'C10 — Mercado Livre' },
+]
+
+const CATEGORIA_OPTIONS = [
+  { value: 'Total Categoria',     label: 'Total Categoria' },
+  { value: 'N01_7384',            label: 'Perecíveis' },
+  { value: 'N01_7756',            label: 'Mercearia' },
+  { value: 'N01_6032',            label: 'Construção Civil' },
+  { value: 'N01_6033',            label: 'Elétrica' },
+  { value: 'N01_6034',            label: 'Hidráulica' },
+  { value: 'N01_5411',            label: 'Almoxarifado Geral' },
+  { value: 'N01_4315',            label: 'Posto de Combustível' },
+  { value: 'N01_4254',            label: 'Não Definido' },
+]
+
+// Derivar nome do arquivo de dados para cada combinação de filtros
+function sliceFileName(canal, categoria) {
+  if (canal === 'Total Canal' && categoria === 'Total Categoria')
+    return '/data/acompanhamento_diario.json'
+  const c = canal.replace(/\s+/g, '_')
+  const s = categoria.replace(/\s+/g, '_')
+  return `/data/acompanhamento_${c}_${s}.json`
+}
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 const fmtM  = v => v == null ? '—' : Math.abs(v) >= 1e6
@@ -186,15 +223,71 @@ export default function AcompanhamentoDiario() {
   const [sections,    setSections]    = useState(new Set(['vendas','margem','estoque','perdas','fluxo']))
   const [sortField,   setSortField]   = useState('venda')
   const [sortAsc,     setSortAsc]     = useState(false)
-  const [focusedRow,  setFocusedRow]  = useState(null)   // filial string or null
-  const [groupBy,     setGroupBy]     = useState('filial') // 'filial'|'cidade'|'regiao'|'mesmasnovas'
-  const [drillGroup,  setDrillGroup]  = useState(null)   // group label being drilled into
+  const [focusedRow,  setFocusedRow]  = useState(null)
+  const [groupBy,     setGroupBy]     = useState('filial')
+  const [drillGroup,  setDrillGroup]  = useState(null)
 
+  // ── Filtros dinâmicos Canal / Categoria ──────────────────────────────────────
+  const [canalFilter,     setCanalFilter]     = useState('Total Canal')
+  const [categoriaFilter, setCategoriaFilter] = useState('Total Categoria')
+  const [sliceLoading,    setSliceLoading]    = useState(false)
+  const [sliceUnavail,    setSliceUnavail]    = useState(false)
+
+  // Cache: "Canal|Categoria" → dados JSON
+  const cacheRef = useRef({})
+
+  // Função para carregar um slice específico
+  const loadSlice = (canal, categoria) => {
+    const key = `${canal}|${categoria}`
+    if (cacheRef.current[key]) {
+      setRaw(cacheRef.current[key])
+      setSliceUnavail(false)
+      return
+    }
+    setSliceLoading(true)
+    setSliceUnavail(false)
+    fetch(sliceFileName(canal, categoria))
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
+      .then(data => {
+        cacheRef.current[key] = data
+        setRaw(data)
+        setSliceUnavail(false)
+      })
+      .catch(() => setSliceUnavail(true))
+      .finally(() => setSliceLoading(false))
+  }
+
+  // Carregar tudo ao montar: Total primeiro, depois demais canais em paralelo
   useEffect(() => {
+    // Arquivo principal (sempre carrega primeiro)
     fetch('/data/acompanhamento_diario.json')
       .then(r => r.ok ? r.json() : Promise.reject(`HTTP ${r.status}`))
-      .then(setRaw)
+      .then(data => {
+        cacheRef.current['Total Canal|Total Categoria'] = data
+        setRaw(data)
+      })
       .catch(e => setErr(String(e)))
+
+    // Pré-carregar demais canais silenciosamente
+    const outros = CANAL_OPTIONS.slice(1) // exclui "Total Canal"
+    outros.forEach(({ value: canal }) => {
+      const key = `${canal}|Total Categoria`
+      fetch(sliceFileName(canal, 'Total Categoria'))
+        .then(r => r.ok ? r.json() : null)
+        .then(data => { if (data) cacheRef.current[key] = data })
+        .catch(() => {})
+      // Pré-carregar categorias para Total Canal
+      CATEGORIA_OPTIONS.slice(1).forEach(({ value: cat }) => {
+        const key2 = `Total Canal|${cat}`
+        fetch(sliceFileName('Total Canal', cat))
+          .then(r => r.ok ? r.json() : null)
+          .then(data => { if (data) cacheRef.current[key2] = data })
+          .catch(() => {})
+      })
+    })
   }, [])
 
   const storeTypes = useMemo(() => {
@@ -252,6 +345,20 @@ export default function AcompanhamentoDiario() {
         return sortAsc ? av - bv : bv - av
       })
   }, [raw, groupBy, drillGroup, typeFilter, sortField, sortAsc])
+
+  function handleCanalChange(value) {
+    setCanalFilter(value)
+    setDrillGroup(null)
+    setFocusedRow(null)
+    loadSlice(value, categoriaFilter)
+  }
+
+  function handleCategoriaChange(value) {
+    setCategoriaFilter(value)
+    setDrillGroup(null)
+    setFocusedRow(null)
+    loadSlice(canalFilter, value)
+  }
 
   function toggleSection(key) {
     setSections(prev => {
@@ -473,8 +580,14 @@ export default function AcompanhamentoDiario() {
         <div style={T.headerRight}>
           <span style={T.headerBadge}>{ref.month} {ref.year}</span>
           <span style={T.headerBadge}>{ref.filial}</span>
-          <span style={T.headerBadge}>{ref.canal}</span>
-          <span style={T.headerBadge}>{ref.categoria}</span>
+          <span style={{ ...T.headerBadge,
+            background: canalFilter !== 'Total Canal' ? 'rgba(196,30,58,0.35)' : 'rgba(255,255,255,0.18)' }}>
+            {CANAL_OPTIONS.find(o => o.value === canalFilter)?.label ?? canalFilter}
+          </span>
+          <span style={{ ...T.headerBadge,
+            background: categoriaFilter !== 'Total Categoria' ? 'rgba(196,30,58,0.35)' : 'rgba(255,255,255,0.18)' }}>
+            {CATEGORIA_OPTIONS.find(o => o.value === categoriaFilter)?.label ?? categoriaFilter}
+          </span>
         </div>
       </div>
 
@@ -524,7 +637,45 @@ export default function AcompanhamentoDiario() {
           </span>
         </div>
 
-        {/* Row 2: Tipo + Colunas */}
+        {/* Row 2: Canal + Categoria */}
+        <div style={T.controls}>
+          <div style={T.filterGroup}>
+            <span style={T.filterLabel}>Canal</span>
+            <select
+              value={canalFilter}
+              onChange={e => handleCanalChange(e.target.value)}
+              style={T.select}>
+              {CANAL_OPTIONS.map(o => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+          <div style={T.filterGroup}>
+            <span style={T.filterLabel}>Categoria</span>
+            <select
+              value={categoriaFilter}
+              onChange={e => handleCategoriaChange(e.target.value)}
+              style={T.select}>
+              {CATEGORIA_OPTIONS.map(o => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+          {sliceLoading && (
+            <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <span style={{ ...T.spinner, width: 14, height: 14, borderWidth: 2, marginBottom: 0 }} />
+              Carregando dados do EPBCS…
+            </span>
+          )}
+          {sliceUnavail && !sliceLoading && (
+            <span style={{ fontSize: '0.75rem', color: '#dc2626', background: 'rgba(239,68,68,0.08)',
+              padding: '0.25rem 0.65rem', borderRadius: 6, border: '1px solid rgba(239,68,68,0.2)' }}>
+              ⚠ Slice não disponível — gere os dados via EPBCS
+            </span>
+          )}
+        </div>
+
+        {/* Row 3: Tipo + Colunas */}
         <div style={T.controls}>
           <div style={T.filterGroup}>
             <span style={T.filterLabel}>Tipo</span>
@@ -724,6 +875,12 @@ const T = {
     background: '#f8fafc', color: '#64748b', fontFamily: 'inherit',
     fontSize: '0.78rem', cursor: 'pointer', fontWeight: 500, transition: 'all 0.15s' },
   tabBtnActive: { background: '#c41e3a', borderColor: '#c41e3a', color: '#fff' },
+  select: {
+    padding: '0.28rem 0.65rem', border: '1px solid #e2e8f0', borderRadius: 6,
+    background: '#f8fafc', color: '#1e293b', fontFamily: 'inherit',
+    fontSize: '0.78rem', cursor: 'pointer', fontWeight: 500,
+    appearance: 'auto', minWidth: 160,
+  },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' },
   th: { padding: '0.45rem 0.65rem', background: '#f8fafc',
     color: '#475569', fontWeight: 600, fontSize: '0.7rem',

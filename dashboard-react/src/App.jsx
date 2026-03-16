@@ -6,34 +6,10 @@ import HelpPage from './HelpPage'
 import VendasDiaDashboard from './VendasDiaDashboard'
 import AcompanhamentoDiario from './AcompanhamentoDiario'
 import ProdutosDashboard from './ProdutosDashboard'
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  RadialLinearScale,
-  Filler,
-  Title,
-  Tooltip,
-  Legend,
-} from 'chart.js'
-import { Line, Bar, Radar } from 'react-chartjs-2'
+import D3LineChart from './charts/D3LineChart'
+import D3BarChart from './charts/D3BarChart'
+import D3RadarChart from './charts/D3RadarChart'
 import './App.css'
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  RadialLinearScale,
-  Filler,
-  Title,
-  Tooltip,
-  Legend,
-)
 
 const MONTH_ORDER = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 const KPI_ORDER = ['Total Venda', 'Qtd Venda', 'Lucratividade Total', 'Custo Bruto Produto', 'Custo Liquido Produto', 'Promocao de Venda', 'Impostos Venda', 'Comissao', 'Verba PDV', 'Despesa']
@@ -70,6 +46,7 @@ function sumAccount(records, account) {
 function App() {
   const [activeTab, setActiveTab] = useState('trademkt')
   const [data, setData] = useState({ records: [] })
+  const [currentMeta, setCurrentMeta] = useState(null)   // meta from current_data.json
   const [scenario, setScenario] = useState('all')
   const [year, setYear] = useState('all')
   const [filial, setFilial] = useState('all')
@@ -78,10 +55,29 @@ function App() {
   const [kpi, setKpi] = useState('Total Venda')
 
   useEffect(() => {
-    fetch('/data/dashboard_data.json')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => setData(Array.isArray(d.records) ? d : { records: [] }))
-      .catch(() => setData({ records: [] }))
+    // ── Seed + Delta strategy ──────────────────────────────────────────────
+    // 1. Try loading historical_data.json (FY24+FY25) + current_data.json (runtime year)
+    // 2. Merge records from both; store runtime meta (ano, mes, dia) from current
+    // 3. Fall back to legacy dashboard_data.json if neither new file exists
+    Promise.allSettled([
+      fetch('/data/historical_data.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/current_data.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([histRes, currRes]) => {
+      const histRecords = histRes.value?.records ?? []
+      const currRecords = currRes.value?.records ?? []
+      const merged = [...histRecords, ...currRecords]
+
+      if (merged.length > 0) {
+        setData({ records: merged })
+        if (currRes.value?.meta) setCurrentMeta(currRes.value.meta)
+      } else {
+        // Fallback: legacy single-file load
+        fetch('/data/dashboard_data.json')
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(d => setData(Array.isArray(d.records) ? d : { records: [] }))
+          .catch(() => setData({ records: [] }))
+      }
+    })
   }, [])
 
   const records = useMemo(() => {
@@ -290,8 +286,8 @@ function App() {
 
   const AppHeader = () => (
     <header className="header">
+      <img src="/logo.png" alt="Grupo Savegnago" style={{ height: '56px', flexShrink: 0, borderRadius: '6px', background: '#fff', padding: '4px 8px', objectFit: 'contain' }} />
       <div className="brand">
-        <h1>Supermercados Savegnago</h1>
         <div className="tagline">Rede forte do interior — EPM Copilot</div>
       </div>
       <nav className="header-tabs">
@@ -341,6 +337,15 @@ function App() {
       <span className="header-badge">
         {activeTab === 'cashflow' ? 'Rolling 90 dias' : activeTab === 'trademkt' ? 'Por filial / setor / fornecedor' : activeTab === 'config' ? 'Configuração' : activeTab === 'help' ? 'Documentação' : activeTab === 'vendasdia' ? 'Acompanhamento Diário · VendaDia' : activeTab === 'produtos' ? 'Por Produto · Mar 2026' : (scenario === 'all' ? 'Real + Orçamento' : (SCENARIO_LABELS[scenario] || scenario))}
       </span>
+      {currentMeta && (
+        <span style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: '0.75rem', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+          <span style={{ color: '#c41e3a', fontWeight: 600 }}>{currentMeta.ano}</span>
+          <span>·</span>
+          <span style={{ color: '#0ea5e9', fontWeight: 600 }}>{currentMeta.mes}</span>
+          <span>·</span>
+          <span style={{ color: '#8b5cf6', fontWeight: 600 }}>dia {currentMeta.dia}</span>
+        </span>
+      )}
     </header>
   )
 
@@ -426,7 +431,11 @@ function App() {
       <div>
         <AppHeader />
         <main className="container">
-          <div className="loading">Execute <code>python3 scripts/fetch_dashboard_data.py</code> para carregar dados.</div>
+          <div className="loading">
+            Execute os scripts para carregar dados:<br/>
+            <code>python scripts/fetch_historical_data.py</code>  &nbsp;(primeiro uso — FY24+FY25)<br/>
+            <code>python scripts/fetch_current_data.py</code>  &nbsp;(ano corrente — usa vars EPM)
+          </div>
         </main>
       </div>
     )
@@ -540,26 +549,15 @@ function App() {
           <div className="chart-card">
             <h3>{hasBoth ? `${kpi} — Real x Orçado` : `${kpi} por mês`}</h3>
             <div className="chart-wrap">
-              <Line data={{ labels: chartLabels, datasets: chartDatasets }} options={chartOptions} />
+              <D3LineChart labels={chartLabels} datasets={chartDatasets} />
             </div>
           </div>
           <div className="chart-card">
             <h3>Vendas por filial (último mês)</h3>
             <div className="chart-wrap">
-              <Bar
-                data={{
-                  labels: Object.keys(byFilialLast),
-                  datasets: [{ label: 'R$ milhões', data: Object.values(byFilialLast).map(v => v / 1e6), backgroundColor: ['#c41e3a', '#0ea5e9', '#f59e0b'] }],
-                }}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: { legend: { display: false } },
-                  scales: {
-                    y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { color: '#64748b', callback: v => (v >= 1000 ? (v/1000).toFixed(1) + 'B' : v + 'M') } },
-                    x: { grid: { display: false }, ticks: { color: '#64748b' } },
-                  },
-                }}
+              <D3BarChart
+                labels={Object.keys(byFilialLast)}
+                datasets={[{ label: 'R$ milhões', data: Object.values(byFilialLast).map(v => v / 1e6), backgroundColor: '#c41e3a' }]}
               />
             </div>
           </div>
@@ -573,37 +571,19 @@ function App() {
           <div className="chart-card">
             <h3>Todos os KPIs por mês (índice 100 = máximo)</h3>
             <div className="chart-wrap" style={{ height: 320 }}>
-              <Line
-                data={{ labels: sortedMonths.map(([k]) => { const [y,m] = k.split('-'); return `${MONTH_ORDER.indexOf(m)+1}/${y.replace('FY','')}` }), datasets: allKpiDatasets }}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  interaction: { mode: 'index', intersect: false },
-                  plugins: { legend: { display: true, position: 'bottom', labels: { color: '#64748b', boxWidth: 12, padding: 16 } } },
-                  scales: {
-                    y: { min: 0, max: 110, grid: { color: '#e2e8f0' }, ticks: { color: '#64748b', callback: v => v + '%' } },
-                    x: { grid: { display: false }, ticks: { color: '#64748b', maxRotation: 45 } },
-                  },
-                }}
+              <D3LineChart
+                labels={sortedMonths.map(([k]) => { const [y,m] = k.split('-'); return `${MONTH_ORDER.indexOf(m)+1}/${y.replace('FY','')}` })}
+                datasets={allKpiDatasets}
+                options={{ legend: true }}
               />
             </div>
           </div>
           <div className="chart-card">
             <h3>Radar KPIs — último mês</h3>
             <div className="chart-wrap" style={{ height: 320 }}>
-              <Radar
-                data={{
-                  labels: radarLabels.map(l => l.length > 14 ? l.slice(0, 11) + '…' : l),
-                  datasets: [{ label: 'Período', data: radarValues, backgroundColor: 'rgba(196, 30, 58, 0.2)', borderColor: '#c41e3a', borderWidth: 2, pointBackgroundColor: '#c41e3a' }],
-                }}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: { legend: { display: false } },
-                  scales: {
-                    r: { min: 0, max: 100, ticks: { color: '#64748b', backdropColor: 'transparent' }, pointLabels: { color: '#64748b', font: { size: 10 } }, grid: { color: '#e2e8f0' }, angleLines: { color: '#e2e8f0' } },
-                  },
-                }}
+              <D3RadarChart
+                labels={radarLabels.map(l => l.length > 14 ? l.slice(0, 11) + '…' : l)}
+                datasets={[{ label: 'Período', data: radarValues, backgroundColor: 'rgba(196, 30, 58, 0.2)', borderColor: '#c41e3a' }]}
               />
             </div>
           </div>

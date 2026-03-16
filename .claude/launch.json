@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Dashboard React (dev)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "dashboard-react",
+      "port": 5173
+    },
+    {
+      "name": "Dashboard React (preview)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview"],
+      "cwd": "dashboard-react",
+      "port": 4173
+    },
+    {
+      "name": "EPBCS Vendas MCP Server",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["epbcs_vendas_mcp.py"],
+      "port": null
+    }
+  ]
+}

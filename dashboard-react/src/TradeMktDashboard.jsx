@@ -1,20 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-} from 'chart.js'
-import { Bar, Doughnut } from 'react-chartjs-2'
-
-ChartJS.register(
-  CategoryScale, LinearScale, BarElement,
-  Title, Tooltip, Legend, ArcElement,
-)
+import D3BarChart from './charts/D3BarChart'
+import D3DonutChart from './charts/D3DonutChart'
 
 // ── Formatters ───────────────────────────────────────────────────────────────
 const fmtR = (v) => {
@@ -542,36 +528,9 @@ export default function TradeMktDashboard() {
 
           <div className="tm2-charts-inner">
             <div className="tm2-bar-wrap">
-              <Bar
-                data={chartData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  indexAxis: 'y',
-                  plugins: {
-                    legend: {
-                      display: true, position: 'top',
-                      labels: { color: '#64748b', boxWidth: 11, padding: 10, font: { size: 11 } },
-                    },
-                    tooltip: {
-                      callbacks: {
-                        label: (ctx) =>
-                          ` ${ctx.dataset.label}: R$ ${(ctx.parsed.x || 0).toFixed(2).replace('.', ',')}M`,
-                      },
-                    },
-                  },
-                  scales: {
-                    x: {
-                      beginAtZero: true,
-                      grid: { color: '#f1f5f9' },
-                      ticks: { color: '#94a3b8', font: { size: 10 }, callback: (v) => `R$${v}M` },
-                    },
-                    y: {
-                      grid: { display: false },
-                      ticks: { color: '#475569', font: { size: 10 } },
-                    },
-                  },
-                }}
+              <D3BarChart
+                labels={chartData.labels}
+                datasets={chartData.datasets}
               />
             </div>
 
@@ -580,21 +539,10 @@ export default function TradeMktDashboard() {
                 {view === 'filial' ? 'Atingimento FY26' : 'Var. vs AA'}
               </div>
               <div className="tm2-donut-chart">
-                <Doughnut
-                  data={donutData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '65%',
-                    plugins: {
-                      legend: {
-                        position: 'bottom',
-                        labels: {
-                          color: '#64748b', boxWidth: 9, padding: 8, font: { size: 10 },
-                        },
-                      },
-                    },
-                  }}
+                <D3DonutChart
+                  labels={donutData.labels}
+                  datasets={donutData.datasets}
+                  options={{ legend: true }}
                 />
               </div>
             </div>

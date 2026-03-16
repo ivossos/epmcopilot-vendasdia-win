@@ -1,17 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-} from 'chart.js'
-import { Bar, Doughnut } from 'react-chartjs-2'
-
-ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend)
+import D3BarChart from './charts/D3BarChart'
+import D3DonutChart from './charts/D3DonutChart'
 
 // ── Formatters ────────────────────────────────────────────────────────────────
 const fmtR = (v) => {
@@ -409,25 +398,9 @@ export default function ProdutosDashboard() {
               🏆 Top 20 Produtos — Venda vs Lucratividade
             </div>
             <div style={{ height: 400 }}>
-              <Bar
-                data={barChartData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  indexAxis: 'y',
-                  plugins: {
-                    legend: { position: 'top', labels: { color: '#64748b', font: { size: 11 } } },
-                    tooltip: {
-                      callbacks: {
-                        label: (ctx) => ` ${ctx.dataset.label}: ${fmtR(ctx.raw)}`,
-                      },
-                    },
-                  },
-                  scales: {
-                    x: { ticks: { color: '#64748b', callback: (v) => fmtR(v) }, grid: { color: '#f1f5f9' } },
-                    y: { ticks: { color: '#374151', font: { size: 10 } }, grid: { display: false } },
-                  },
-                }}
+              <D3BarChart
+                labels={barChartData.labels}
+                datasets={barChartData.datasets}
               />
             </div>
           </div>
@@ -439,20 +412,10 @@ export default function ProdutosDashboard() {
                 🏪 Distribuição por Setor
               </div>
               <div style={{ height: 260 }}>
-                <Doughnut
-                  data={donutData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                      legend: { position: 'right', labels: { font: { size: 11 }, color: '#374151' } },
-                      tooltip: {
-                        callbacks: {
-                          label: (ctx) => ` ${ctx.label}: ${fmtR(ctx.raw)} (${fmtPct(ctx.raw, totalVenda)})`,
-                        },
-                      },
-                    },
-                  }}
+                <D3DonutChart
+                  labels={donutData.labels}
+                  datasets={donutData.datasets}
+                  options={{ legend: true }}
                 />
               </div>
             </div>

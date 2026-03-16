@@ -1,19 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
-import {
-  Chart as ChartJS,
-  CategoryScale, LinearScale,
-  PointElement, LineElement,
-  BarElement, Filler,
-  Title, Tooltip, Legend,
-} from 'chart.js'
-import { Line, Bar } from 'react-chartjs-2'
-
-ChartJS.register(
-  CategoryScale, LinearScale,
-  PointElement, LineElement,
-  BarElement, Filler,
-  Title, Tooltip, Legend,
-)
+import D3LineChart from './charts/D3LineChart'
+import D3BarChart from './charts/D3BarChart'
 
 // ─── Formatters ──────────────────────────────────────────────────────────────
 
@@ -571,14 +558,11 @@ export default function CashFlowDashboard() {
             {chartMode === 'accrual'    && `Contas de Planejamento EPBCS — ${showDays} dias (R$ milhões, regime competência)`}
           </h3>
           <div style={{ height: 320 }}>
-            <Line
-              data={{
-                labels: dailyLabels,
-                datasets: chartMode === 'flows'      ? flowsDatasets
-                        : chartMode === 'cumulative' ? cumulativeDataset
-                        : accrualDatasets,
-              }}
-              options={lineOpts('R$ Milhões')}
+            <D3LineChart
+              labels={dailyLabels}
+              datasets={chartMode === 'flows'      ? flowsDatasets
+                      : chartMode === 'cumulative' ? cumulativeDataset
+                      : accrualDatasets}
             />
           </div>
           {chartMode === 'flows' && (
@@ -601,9 +585,9 @@ export default function CashFlowDashboard() {
         <div className="cf-card">
           <h3>Fluxo de Caixa Semanal — {Math.ceil(showDays / 7)} semanas (R$ milhões)</h3>
           <div style={{ height: 320 }}>
-            <Bar
-              data={{ labels: weeklyData.labels, datasets: weeklyDatasets }}
-              options={barOpts}
+            <D3BarChart
+              labels={weeklyData.labels}
+              datasets={weeklyDatasets}
             />
           </div>
         </div>
