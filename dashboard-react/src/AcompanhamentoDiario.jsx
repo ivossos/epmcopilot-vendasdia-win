@@ -18,14 +18,18 @@ const CANAL_OPTIONS = [
 
 const CATEGORIA_OPTIONS = [
   { value: 'Total Categoria',     label: 'Total Categoria' },
-  { value: 'N01_7384',            label: 'Perecíveis' },
-  { value: 'N01_7756',            label: 'Mercearia' },
-  { value: 'N01_6032',            label: 'Construção Civil' },
-  { value: 'N01_6033',            label: 'Elétrica' },
-  { value: 'N01_6034',            label: 'Hidráulica' },
-  { value: 'N01_5411',            label: 'Almoxarifado Geral' },
-  { value: 'N01_4315',            label: 'Posto de Combustível' },
-  { value: 'N01_4254',            label: 'Não Definido' },
+  { value: 'S01',                 label: 'S01 — Açougue' },
+  { value: 'S02',                 label: 'S02 — Frios' },
+  { value: 'S03',                 label: 'S03 — FFLV' },
+  { value: 'S04',                 label: 'S04 — Padaria' },
+  { value: 'S05',                 label: 'S05 — Lanchonete' },
+  { value: 'S06',                 label: 'S06 — Casa Massas' },
+  { value: 'S07',                 label: 'S07 — Mercearia' },
+  { value: 'S08',                 label: 'S08 — Cinema' },
+  { value: 'S09',                 label: 'S09 — Serviços' },
+  { value: 'S10',                 label: 'S10 — Material de Apoio' },
+  { value: 'S11',                 label: 'S11 — Almoxarifado' },
+  { value: 'S12',                 label: 'S12 — Posto de Combustível' },
 ]
 
 // Derivar nome do arquivo de dados para cada combinação de filtros
@@ -138,6 +142,8 @@ function mesmasNovas(filial) {
 
 // Derive the group label for a row given the groupBy setting
 function groupLabel(row, groupBy) {
+  if (groupBy === 'canal')       return row.canal ?? row.filial
+  if (groupBy === 'categoria')   return row.categoria ?? row.filial
   if (groupBy === 'cidade')      return cityName(row.filial)
   if (groupBy === 'regiao')      return storeRegion(row.filial)
   if (groupBy === 'mesmasnovas') return mesmasNovas(row.filial) ?? storeType(row.filial)
@@ -320,6 +326,13 @@ export default function AcompanhamentoDiario() {
   // When groupBy !== 'filial' and NOT drilled, compute one aggregate row per group
   const groupedRows = useMemo(() => {
     if (groupBy === 'filial' || drillGroup) return null
+    // canal / categoria: use pre-aggregated rows from the JSON
+    if (groupBy === 'canal') {
+      return (raw?.por_canal ?? []).map(r => ({ ...r, _groupLabel: r.label ?? r.canal, _isGroupRow: true, _count: r._count ?? 0 }))
+    }
+    if (groupBy === 'categoria') {
+      return (raw?.por_categoria ?? []).map(r => ({ ...r, _groupLabel: r.label ?? r.categoria, _isGroupRow: true, _count: r._count ?? 0 }))
+    }
     // Use ALL type-filtered rows (no sort applied yet for grouping)
     const base = raw ? raw.rows.filter(r => storeType(r.filial) !== null &&
       (typeFilter === 'Todos' || storeType(r.filial) === typeFilter)) : []
@@ -345,20 +358,6 @@ export default function AcompanhamentoDiario() {
         return sortAsc ? av - bv : bv - av
       })
   }, [raw, groupBy, drillGroup, typeFilter, sortField, sortAsc])
-
-  function handleCanalChange(value) {
-    setCanalFilter(value)
-    setDrillGroup(null)
-    setFocusedRow(null)
-    loadSlice(value, categoriaFilter)
-  }
-
-  function handleCategoriaChange(value) {
-    setCategoriaFilter(value)
-    setDrillGroup(null)
-    setFocusedRow(null)
-    loadSlice(canalFilter, value)
-  }
 
   function toggleSection(key) {
     setSections(prev => {
@@ -604,6 +603,8 @@ export default function AcompanhamentoDiario() {
                 { key: 'cidade',      label: '🏙️ Por Cidade' },
                 { key: 'regiao',      label: '🗺️ Por Região' },
                 { key: 'mesmasnovas', label: '🆕 Mesmas / Novas' },
+                { key: 'canal',       label: '📡 Por Canal' },
+                { key: 'categoria',   label: '📂 Por Categoria' },
               ].map(v => (
                 <button key={v.key}
                   style={{ ...T.tabBtn, ...(groupBy === v.key ? T.tabBtnActive : {}) }}
@@ -637,45 +638,7 @@ export default function AcompanhamentoDiario() {
           </span>
         </div>
 
-        {/* Row 2: Canal + Categoria */}
-        <div style={T.controls}>
-          <div style={T.filterGroup}>
-            <span style={T.filterLabel}>Canal</span>
-            <select
-              value={canalFilter}
-              onChange={e => handleCanalChange(e.target.value)}
-              style={T.select}>
-              {CANAL_OPTIONS.map(o => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
-          <div style={T.filterGroup}>
-            <span style={T.filterLabel}>Categoria</span>
-            <select
-              value={categoriaFilter}
-              onChange={e => handleCategoriaChange(e.target.value)}
-              style={T.select}>
-              {CATEGORIA_OPTIONS.map(o => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
-          {sliceLoading && (
-            <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-              <span style={{ ...T.spinner, width: 14, height: 14, borderWidth: 2, marginBottom: 0 }} />
-              Carregando dados do EPBCS…
-            </span>
-          )}
-          {sliceUnavail && !sliceLoading && (
-            <span style={{ fontSize: '0.75rem', color: '#dc2626', background: 'rgba(239,68,68,0.08)',
-              padding: '0.25rem 0.65rem', borderRadius: 6, border: '1px solid rgba(239,68,68,0.2)' }}>
-              ⚠ Slice não disponível — gere os dados via EPBCS
-            </span>
-          )}
-        </div>
-
-        {/* Row 3: Tipo + Colunas */}
+        {/* Row 2: Tipo + Colunas */}
         <div style={T.controls}>
           <div style={T.filterGroup}>
             <span style={T.filterLabel}>Tipo</span>
@@ -757,6 +720,8 @@ export default function AcompanhamentoDiario() {
                 {groupBy === 'filial' ? 'Por Filial'
                   : groupBy === 'cidade' ? 'Por Cidade'
                   : groupBy === 'regiao' ? 'Por Região'
+                  : groupBy === 'canal' ? 'Por Canal'
+                  : groupBy === 'categoria' ? 'Por Categoria'
                   : 'Mesmas / Novas'}
               </th>
               {showVendas  && <th colSpan={vendSpan}  style={{ ...T.thGroup, background: '#1e40af', color: '#fff' }}>Desempenho de Vendas</th>}
@@ -809,8 +774,18 @@ export default function AcompanhamentoDiario() {
           <tbody>
             {groupedRows
               ? <>
-                  {groupedRows.map(row => renderGroupRow(row))}
-                  {totalRow && renderRow(totalRow, true)}
+                  {groupedRows.length === 0
+                    ? (
+                      <tr>
+                        <td colSpan={99} style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.82rem' }}>
+                          📭 Dados por {groupBy === 'canal' ? 'canal' : 'categoria'} não disponíveis
+                          — gere via EPBCS ou execute o script com --por-canal
+                        </td>
+                      </tr>
+                    )
+                    : groupedRows.map(row => renderGroupRow(row))
+                  }
+                  {groupedRows.length > 0 && totalRow && renderRow(totalRow, true)}
                 </>
               : <>
                   {filteredRows.map(row => renderRow(row))}
@@ -875,12 +850,6 @@ const T = {
     background: '#f8fafc', color: '#64748b', fontFamily: 'inherit',
     fontSize: '0.78rem', cursor: 'pointer', fontWeight: 500, transition: 'all 0.15s' },
   tabBtnActive: { background: '#c41e3a', borderColor: '#c41e3a', color: '#fff' },
-  select: {
-    padding: '0.28rem 0.65rem', border: '1px solid #e2e8f0', borderRadius: 6,
-    background: '#f8fafc', color: '#1e293b', fontFamily: 'inherit',
-    fontSize: '0.78rem', cursor: 'pointer', fontWeight: 500,
-    appearance: 'auto', minWidth: 160,
-  },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' },
   th: { padding: '0.45rem 0.65rem', background: '#f8fafc',
     color: '#475569', fontWeight: 600, fontSize: '0.7rem',
