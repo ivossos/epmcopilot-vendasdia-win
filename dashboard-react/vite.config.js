@@ -62,12 +62,35 @@ Você tem acesso a ferramentas MCP do Oracle EPBCS (aplicação Vendas) para:
 - Verificar fluxo de caixa rolling de 90 dias
 - Listar e executar regras de cálculo e integrações de dados
 - Exportar slices de dados do cubo VendaDia
+- Criar arquivos Excel (.xlsx) e CSV para download via export_create_file
+
+Quando o usuário pedir para exportar, baixar ou gerar planilha/Excel/CSV: use vendas_export_data_slice (ou outra ferramenta) para obter os dados e, em seguida, export_create_file para gerar o arquivo. O link retornado permite ao usuário baixar o arquivo.
 
 Sempre responda em português brasileiro. Seja objetivo e use formatação markdown quando útil.`
 
+function writeStreamLine(res, obj) {
+  res.write(JSON.stringify(obj) + '\n')
+}
+
+const MAX_TOOL_RESULT_CHARS = 25_000
+const MAX_MESSAGES_IN_CONTEXT = 30
+
+function truncateToolResult(text) {
+  if (typeof text !== 'string') return String(text)
+  if (text.length <= MAX_TOOL_RESULT_CHARS) return text
+  return text.slice(0, MAX_TOOL_RESULT_CHARS) +
+    `\n\n[... truncado — ${text.length.toLocaleString()} caracteres no total]`
+}
+
+function trimMessages(msgs) {
+  if (!Array.isArray(msgs) || msgs.length <= MAX_MESSAGES_IN_CONTEXT) return msgs
+  return msgs.slice(-MAX_MESSAGES_IN_CONTEXT)
+}
+
 async function handleChat(req, res) {
   const raw = await readBody(req)
-  const { messages } = JSON.parse(raw)
+  const { messages: rawMessages, stream: wantStream } = JSON.parse(raw)
+  const messages = trimMessages(rawMessages)
 
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
   const mcp = await getMcpClient()
@@ -92,34 +115,62 @@ async function handleChat(req, res) {
   }
   if (tools.length) apiParams.tools = tools
 
-  let response = await anthropic.messages.create(apiParams)
-
-  // Agentic tool-use loop
-  let convMessages = [...messages]
-  while (response.stop_reason === 'tool_use' && mcp) {
-    const assistantContent = response.content
-    convMessages.push({ role: 'assistant', content: assistantContent })
-
-    const toolResults = []
-    for (const block of assistantContent) {
-      if (block.type !== 'tool_use') continue
-      let content
-      try {
-        const r = await mcp.callTool({ name: block.name, arguments: block.input })
-        content = r.content.map(c => c.text ?? JSON.stringify(c)).join('\n')
-      } catch (e) {
-        content = `Erro: ${e.message}`
-      }
-      toolResults.push({ type: 'tool_result', tool_use_id: block.id, content })
-    }
-
-    convMessages.push({ role: 'user', content: toolResults })
-    response = await anthropic.messages.create({ ...apiParams, messages: convMessages })
+  if (wantStream) {
+    res.writeHead(200, {
+      'Content-Type': 'application/x-ndjson',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+    })
   }
 
-  const reply = response.content.find(b => b.type === 'text')?.text ?? ''
-  res.setHeader('Content-Type', 'application/json')
-  res.end(JSON.stringify({ reply }))
+  try {
+    let response = await anthropic.messages.create(apiParams)
+    let convMessages = [...messages]
+
+    while (response.stop_reason === 'tool_use' && mcp) {
+      const assistantContent = response.content
+      convMessages.push({ role: 'assistant', content: assistantContent })
+
+      const toolResults = []
+      for (const block of assistantContent) {
+        if (block.type !== 'tool_use') continue
+        if (wantStream) writeStreamLine(res, { type: 'tool', name: block.name })
+        let content
+        try {
+          const r = await mcp.callTool({ name: block.name, arguments: block.input })
+          content = truncateToolResult(
+            r.content.map(c => c.text ?? JSON.stringify(c)).join('\n')
+          )
+        } catch (e) {
+          content = `Erro: ${e.message}`
+        }
+        if (wantStream) writeStreamLine(res, { type: 'tool_done', name: block.name })
+        toolResults.push({ type: 'tool_result', tool_use_id: block.id, content })
+      }
+
+      convMessages.push({ role: 'user', content: toolResults })
+      response = await anthropic.messages.create({ ...apiParams, messages: convMessages })
+    }
+
+    const reply = response.content.find(b => b.type === 'text')?.text ?? ''
+    if (wantStream) {
+      writeStreamLine(res, { type: 'reply', content: reply })
+      writeStreamLine(res, { type: 'done' })
+      res.end()
+    } else {
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify({ reply }))
+    }
+  } catch (e) {
+    if (wantStream) {
+      writeStreamLine(res, { type: 'error', message: e.message })
+      res.end()
+    } else {
+      res.statusCode = 500
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify({ error: e.message }))
+    }
+  }
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -128,6 +179,25 @@ function apiPlugin() {
   return {
     name: 'cash-flow-api',
     configureServer(server) {
+
+      // GET /api/mcp-status  — check MCP connection
+      server.middlewares.use('/api/mcp-status', async (req, res, next) => {
+        if (req.method !== 'GET') return next()
+        res.setHeader('Content-Type', 'application/json')
+        try {
+          const mcp = await getMcpClient()
+          let toolCount = 0
+          if (mcp) {
+            try {
+              const result = await mcp.listTools()
+              toolCount = result.tools?.length ?? 0
+            } catch { /* ignore */ }
+          }
+          res.end(JSON.stringify({ connected: !!mcp, toolCount }))
+        } catch (e) {
+          res.end(JSON.stringify({ connected: false, toolCount: 0 }))
+        }
+      })
 
       // GET /api/assumptions  — return current config
       server.middlewares.use('/api/assumptions', (req, res, next) => {

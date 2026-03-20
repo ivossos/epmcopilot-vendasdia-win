@@ -5,9 +5,10 @@ import AssumptionsConfig from './AssumptionsConfig'
 import HelpPage from './HelpPage'
 import VendasDiaDashboard from './VendasDiaDashboard'
 import AcompanhamentoDiario from './AcompanhamentoDiario'
+import DesempenhoGauges from './DesempenhoGauges'
 import ProdutosDashboard from './ProdutosDashboard'
+import ChatHistoryPage from './ChatHistoryPage'
 import D3LineChart from './charts/D3LineChart'
-import D3BarChart from './charts/D3BarChart'
 import D3RadarChart from './charts/D3RadarChart'
 import './App.css'
 
@@ -159,16 +160,6 @@ function App() {
     return MONTH_ORDER.indexOf(ma) - MONTH_ORDER.indexOf(mb)
   }), [byMonthAll])
 
-  const lastMonthKey = sortedMonths[sortedMonths.length - 1]?.[0]
-  const byFilialLast = useMemo(() => {
-    const [y, m] = lastMonthKey ? lastMonthKey.split('-') : ['', '']
-    const out = {}
-    records.filter(r => r.account === kpi && r.year === y && r.month === m).forEach(r => {
-      out[r.filial] = (out[r.filial] || 0) + r.value
-    })
-    return out
-  }, [records, kpi, lastMonthKey])
-
   const totalVendaRecs = records.filter(r => r.account === 'Total Venda')
   let useForLastMonth = totalVendaRecs
   if (useForLastMonth.some(r => r.filial === 'All BU')) useForLastMonth = useForLastMonth.filter(r => r.filial === 'All BU')
@@ -288,7 +279,7 @@ function App() {
     <header className="header">
       <img src="/logo.png" alt="Grupo Savegnago" style={{ height: '56px', flexShrink: 0, borderRadius: '6px', background: '#fff', padding: '4px 8px', objectFit: 'contain' }} />
       <div className="brand">
-        <div className="tagline">Rede forte do interior — EPM Copilot</div>
+        <h1 className="brand-title">epmcopilot-vendasdia</h1>
       </div>
       <nav className="header-tabs">
         <button
@@ -310,6 +301,12 @@ function App() {
           📊 Vendas &amp; KPIs
         </button>
         <button
+          className={`header-tab-btn ${activeTab === 'gauges' ? 'active' : ''}`}
+          onClick={() => setActiveTab('gauges')}
+        >
+          📈 Desempenho Gauges
+        </button>
+        <button
           className={`header-tab-btn ${activeTab === 'cashflow' ? 'active' : ''}`}
           onClick={() => setActiveTab('cashflow')}
         >
@@ -328,6 +325,12 @@ function App() {
           ⚙️ Premissas
         </button>
         <button
+          className={`header-tab-btn ${activeTab === 'conversas' ? 'active' : ''}`}
+          onClick={() => setActiveTab('conversas')}
+        >
+          💬 Conversas
+        </button>
+        <button
           className={`header-tab-btn ${activeTab === 'help' ? 'active' : ''}`}
           onClick={() => setActiveTab('help')}
         >
@@ -335,10 +338,15 @@ function App() {
         </button>
       </nav>
       <span className="header-badge">
-        {activeTab === 'cashflow' ? 'Rolling 90 dias' : activeTab === 'trademkt' ? 'Por filial / setor / fornecedor' : activeTab === 'config' ? 'Configuração' : activeTab === 'help' ? 'Documentação' : activeTab === 'vendasdia' ? 'Acompanhamento Diário · VendaDia' : activeTab === 'produtos' ? 'Por Produto · Mar 2026' : (scenario === 'all' ? 'Real + Orçamento' : (SCENARIO_LABELS[scenario] || scenario))}
+        {activeTab === 'cashflow' ? 'Rolling 90 dias' : activeTab === 'trademkt' ? 'Por filial / setor / fornecedor' : activeTab === 'config' ? 'Configuração' : activeTab === 'help' ? 'Documentação' : activeTab === 'conversas' ? 'Histórico de conversas' : activeTab === 'gauges' ? 'Mesmas / Novas Lojas · Gauges' : activeTab === 'vendasdia' ? 'Acompanhamento Diário · VendaDia' : activeTab === 'produtos' ? 'Por Produto · Mar 2026' : (scenario === 'all' ? 'Real + Orçamento' : (SCENARIO_LABELS[scenario] || scenario))}
       </span>
-      {currentMeta && (
-        <span style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: '0.75rem', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+      {/* Só na aba Vendas & KPIs: evita misturar com Vendas Dia / Trade Mkt / outros períodos */}
+      {currentMeta && activeTab === 'vendas' && (
+        <span
+          title="Referência do arquivo current_data.json (carga EPM)"
+          style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: '0.75rem', display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}
+        >
+          <span style={{ color: '#94a3b8', fontWeight: 500 }}>Ref. dados KPIs:</span>
           <span style={{ color: '#c41e3a', fontWeight: 600 }}>{currentMeta.ano}</span>
           <span>·</span>
           <span style={{ color: '#0ea5e9', fontWeight: 600 }}>{currentMeta.mes}</span>
@@ -377,6 +385,28 @@ function App() {
         <AppHeader />
         <main className="container">
           <AcompanhamentoDiario />
+        </main>
+      </div>
+    )
+  }
+
+  if (activeTab === 'gauges') {
+    return (
+      <div>
+        <AppHeader />
+        <main className="container">
+          <DesempenhoGauges />
+        </main>
+      </div>
+    )
+  }
+
+  if (activeTab === 'conversas') {
+    return (
+      <div>
+        <AppHeader />
+        <main className="container">
+          <ChatHistoryPage />
         </main>
       </div>
     )
@@ -542,23 +572,14 @@ function App() {
         )}
 
         <div className="narrative-card">
-          <h3>📈 Evolução e distribuição</h3>
-          <p className="narrative-desc">Gráfico de linha: evolução do indicador selecionado ao longo dos meses (Real vs Orçado quando disponível). Gráfico de barras: distribuição de vendas por filial no último mês.</p>
+          <h3>📈 Evolução</h3>
+          <p className="narrative-desc">Evolução do indicador selecionado ao longo dos meses (Real vs Orçado quando disponível).</p>
         </div>
-        <div className="charts-row">
+        <div className="charts-row charts-row-single">
           <div className="chart-card">
             <h3>{hasBoth ? `${kpi} — Real x Orçado` : `${kpi} por mês`}</h3>
             <div className="chart-wrap">
               <D3LineChart labels={chartLabels} datasets={chartDatasets} />
-            </div>
-          </div>
-          <div className="chart-card">
-            <h3>Vendas por filial (último mês)</h3>
-            <div className="chart-wrap">
-              <D3BarChart
-                labels={Object.keys(byFilialLast)}
-                datasets={[{ label: 'R$ milhões', data: Object.values(byFilialLast).map(v => v / 1e6), backgroundColor: '#c41e3a' }]}
-              />
             </div>
           </div>
         </div>

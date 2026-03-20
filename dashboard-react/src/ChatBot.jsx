@@ -1,13 +1,24 @@
 import { useState, useRef, useEffect } from 'react'
+import { saveConversation } from './chatStorage'
 
 const WELCOME = 'Olá! Sou o EPM Copilot. Posso consultar dados de vendas, dimensões, fluxo de caixa e jobs do Oracle EPBCS. Como posso ajudar?'
 
+async function fetchMcpStatus() {
+  try {
+    const res = await fetch('/api/mcp-status')
+    const data = await res.json()
+    return { connected: !!data.connected, toolCount: data.toolCount ?? 0 }
+  } catch {
+    return { connected: false, toolCount: 0 }
+  }
+}
+
 function renderText(text) {
-  // Simple markdown: **bold**, `code`, newlines
+  // Simple markdown: **bold**, `code`, [links](url), newlines
   return text
     .split('\n')
     .map((line, i) => {
-      const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/)
+      const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/)
       return (
         <span key={i}>
           {parts.map((p, j) => {
@@ -15,6 +26,9 @@ function renderText(text) {
               return <strong key={j}>{p.slice(2, -2)}</strong>
             if (p.startsWith('`') && p.endsWith('`'))
               return <code key={j} style={{ background: '#e2e8f0', borderRadius: 3, padding: '0 3px', fontSize: '0.82em' }}>{p.slice(1, -1)}</code>
+            const linkMatch = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+            if (linkMatch)
+              return <a key={j} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" style={{ color: '#c41e3a', textDecoration: 'underline' }}>{linkMatch[1]}</a>
             return p
           })}
           {i < text.split('\n').length - 1 && <br />}
@@ -28,15 +42,32 @@ export default function ChatBot() {
   const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [toolActivity, setToolActivity] = useState(null)
+  const [mcpStatus, setMcpStatus] = useState({ connected: false, toolCount: 0 })
   const bottomRef = useRef(null)
   const inputRef = useRef(null)
+  const conversationIdRef = useRef(null)
 
   useEffect(() => {
     if (open) {
-      bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
       inputRef.current?.focus()
+      fetchMcpStatus().then(setMcpStatus)
+      const interval = setInterval(() => fetchMcpStatus().then(setMcpStatus), 10000)
+      return () => clearInterval(interval)
     }
+  }, [open])
+
+  useEffect(() => {
+    if (open) bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, open])
+
+  // Persist conversation when we have user messages
+  useEffect(() => {
+    const userCount = messages.filter(m => m.role === 'user').length
+    if (userCount < 1) return
+    const id = conversationIdRef.current || (conversationIdRef.current = Date.now())
+    saveConversation({ id, messages, createdAt: id })
+  }, [messages])
 
   async function send() {
     const text = input.trim()
@@ -46,21 +77,53 @@ export default function ChatBot() {
     setMessages(nextMessages)
     setInput('')
     setLoading(true)
+    setToolActivity(null)
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: nextMessages }),
+        body: JSON.stringify({ messages: nextMessages, stream: true }),
       })
-      const data = await res.json()
-      setMessages(m => [...m, {
-        role: 'assistant',
-        content: data.reply || data.error || 'Erro desconhecido.',
-      }])
-    } catch {
-      setMessages(m => [...m, { role: 'assistant', content: 'Erro ao conectar com o servidor.' }])
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.error || `HTTP ${res.status}`)
+      }
+      const contentType = res.headers.get('Content-Type') || ''
+      if (contentType.includes('json') && !contentType.includes('ndjson')) {
+        const data = await res.json()
+        setMessages(m => [...m, { role: 'assistant', content: data.reply || data.error || 'Erro desconhecido.' }])
+        return
+      }
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let reply = ''
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+        const lines = buffer.split('\n')
+        buffer = lines.pop() || ''
+        for (const line of lines) {
+          if (!line.trim()) continue
+          try {
+            const ev = JSON.parse(line)
+            if (ev.type === 'tool') setToolActivity(ev.name)
+            else if (ev.type === 'tool_done') setToolActivity(null)
+            else if (ev.type === 'reply') reply = ev.content || ''
+            else if (ev.type === 'error') throw new Error(ev.message)
+          } catch (e) {
+            if (e instanceof SyntaxError) continue
+            throw e
+          }
+        }
+      }
+      setMessages(m => [...m, { role: 'assistant', content: reply || 'Sem resposta.' }])
+    } catch (e) {
+      setMessages(m => [...m, { role: 'assistant', content: e.message || 'Erro ao conectar com o servidor.' }])
     } finally {
       setLoading(false)
+      setToolActivity(null)
     }
   }
 
@@ -110,11 +173,21 @@ export default function ChatBot() {
               <div style={{ fontWeight: 700, fontSize: '0.92rem', letterSpacing: '-0.01em' }}>EPM Copilot</div>
               <div style={{ fontSize: '0.72rem', opacity: 0.85, marginTop: 1 }}>Oracle EPBCS · Vendas</div>
             </div>
+            {messages.filter(m => m.role === 'user').length > 0 && (
+              <button
+                type="button"
+                onClick={() => { conversationIdRef.current = null; setMessages([{ role: 'assistant', content: WELCOME }]) }}
+                title="Nova conversa"
+                style={{ background: 'rgba(255,255,255,0.2)', border: 'none', borderRadius: 8, padding: '0.35rem 0.6rem', color: '#fff', fontSize: '0.75rem', cursor: 'pointer' }}
+              >
+                Nova conversa
+              </button>
+            )}
             <div style={{
               width: 8, height: 8, borderRadius: '50%',
-              background: '#4ade80',
-              boxShadow: '0 0 6px #4ade80',
-            }} title="MCP conectado" />
+              background: mcpStatus.connected ? '#4ade80' : '#94a3b8',
+              boxShadow: mcpStatus.connected ? '0 0 6px #4ade80' : 'none',
+            }} title={mcpStatus.connected ? `MCP conectado (${mcpStatus.toolCount} ferramentas)` : 'MCP desconectado'} />
           </div>
 
           {/* Messages */}
@@ -139,13 +212,20 @@ export default function ChatBot() {
             ))}
 
             {loading && (
-              <div style={{ display: 'flex', gap: 5, padding: '0.4rem 0.5rem', alignItems: 'center' }}>
-                {[0, 1, 2].map(i => (
-                  <div key={i} style={{
-                    width: 7, height: 7, borderRadius: '50%', background: '#c41e3a',
-                    animation: `chatBounce 1.1s ${i * 0.18}s infinite ease-in-out`,
-                  }} />
-                ))}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '0.4rem 0.5rem' }}>
+                <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                  {[0, 1, 2].map(i => (
+                    <div key={i} style={{
+                      width: 7, height: 7, borderRadius: '50%', background: '#c41e3a',
+                      animation: `chatBounce 1.1s ${i * 0.18}s infinite ease-in-out`,
+                    }} />
+                  ))}
+                </div>
+                {toolActivity && (
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    🔧 {toolActivity.replace(/_/g, ' ')}
+                  </div>
+                )}
               </div>
             )}
 

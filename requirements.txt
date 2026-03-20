@@ -1,3 +1,4 @@
 httpx
 python-docx
 openai-whisper
+openpyxl

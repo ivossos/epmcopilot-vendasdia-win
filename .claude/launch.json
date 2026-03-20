@@ -20,6 +20,13 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["epbcs_vendas_mcp.py"],
       "port": null
+    },
+    {
+      "name": "EPBCS Vendas MCP Server (HTTP)",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/start_mcp_http.py"],
+      "cwd": ".",
+      "port": 3001
     }
   ]
 }

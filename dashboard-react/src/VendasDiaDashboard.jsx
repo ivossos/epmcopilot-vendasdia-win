@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo } from 'react'
-import D3BarChart from './charts/D3BarChart'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const isReal = (s) => s === 'Real/Trabalho'
@@ -212,31 +211,6 @@ export default function VendasDiaDashboard() {
     }
   }, [raw, diaMax])
 
-  // ── Daily chart ────────────────────────────────────────────────────────────
-  const dailyChart = useMemo(() => {
-    if (!raw) return null
-    const recs = (raw.por_dia ?? []).filter(r => r.account==='Total Venda')
-    const realByDay = {}, orcByDay = {}
-    recs.forEach(r => {
-      if (isReal(r.scenario)) realByDay[r.col] = (realByDay[r.col]||0) + r.value
-      if (isOrc(r.scenario))  orcByDay[r.col]  = (orcByDay[r.col] ||0) + r.value
-    })
-    const DAYS = Array.from({length: diaMax > 0 ? diaMax : 31},(_,i)=>String(i+1))
-    const datasets = [{
-      label: 'Realizado',
-      data: DAYS.map(d => realByDay[d]??null),
-      backgroundColor: DAYS.map(d => parseInt(d,10)===diaMax ? '#9e1830' : '#c41e3a'),
-      borderRadius: 4, borderWidth: 0, order: 1,
-    }]
-    if (hasOrc) datasets.push({
-      label: 'Cota (Orc)',
-      data: DAYS.map(d => orcByDay[d]??null),
-      backgroundColor: 'rgba(14,165,233,0.25)',
-      borderColor: '#0ea5e9', borderWidth: 1, borderRadius: 4, order: 2,
-    })
-    return { labels: DAYS, datasets }
-  }, [raw, diaMax, hasOrc])
-
   // ── Lookup de dados por filial ─────────────────────────────────────────────
   const filialData = useMemo(() => {
     const out = {}  // { filialId: { venda, qtd, luc } }
@@ -328,21 +302,6 @@ export default function VendasDiaDashboard() {
         }
         <KpiCard label="% Impostos / Venda" value={fmtP(kpis?.pctImp)}
           sub="Impostos Venda" color="#f59e0b"/>
-      </div>
-
-      {/* Gráfico diário */}
-      <div style={S.card}>
-        <div style={S.cardHeader}>
-          <div>
-            <h3 style={S.cardTitle}>Total Venda por Dia — {mesR} {anoR}</h3>
-            <p style={S.cardSub}>Dia {diaMax} em destaque escuro · dias sem realizado = sem barra</p>
-          </div>
-        </div>
-        {dailyChart && (
-          <div style={{height:280}}>
-            <D3BarChart labels={dailyChart.labels} datasets={dailyChart.datasets} />
-          </div>
-        )}
       </div>
 
       {/* Breakdown */}
@@ -579,9 +538,9 @@ const S = {
   varBadge:{display:'inline-flex',alignItems:'center',gap:2,padding:'0.25rem 0.6rem',
     borderRadius:6,border:'1px solid',background:'#f8fafc',fontSize:'0.82rem'},
   varMeta:{marginLeft:'auto',fontSize:'0.73rem',color:'#94a3b8'},
-  kpiGrid:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:'1rem',marginBottom:'1rem'},
+  kpiGrid:{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))',gap:'1rem',marginBottom:'1rem',alignItems:'stretch'},
   kpiCard:{background:'#fff',border:'1px solid #e2e8f0',borderTop:'3px solid #c41e3a',
-    borderRadius:10,padding:'1rem 1.25rem',boxShadow:'0 1px 3px rgba(0,0,0,0.04)'},
+    borderRadius:10,padding:'1rem 1.25rem',boxShadow:'0 1px 3px rgba(0,0,0,0.04)',minHeight:100,boxSizing:'border-box'},
   card:{background:'#fff',border:'1px solid #e2e8f0',borderRadius:10,
     padding:'1.5rem',marginBottom:'1.5rem',boxShadow:'0 1px 4px rgba(0,0,0,0.05)'},
   cardHeader:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',

@@ -55,6 +55,7 @@ dist-ssr/
 Thumbs.db
 
 # Project specific
+dashboard-react/public/exports/
 data/*.xlsx
 data/*.csv
 data/*.db

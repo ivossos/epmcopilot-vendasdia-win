@@ -1366,6 +1366,114 @@ async def vendas_cash_flow_operational_analysis() -> str:
     return "\n".join(lines)
 
 
+# ──────────────────────────────────────────────
+# Export para arquivos (Excel, CSV)
+# ──────────────────────────────────────────────
+
+EXPORTS_DIR = os.path.join(_SCRIPT_DIR, "dashboard-react", "public", "exports")
+
+
+def _parse_markdown_table(text: str) -> tuple:
+    """Extrai cabeçalho e linhas de uma tabela markdown."""
+    lines = [ln.strip() for ln in text.strip().split("\n") if ln.strip()]
+    headers = []
+    rows = []
+    for i, line in enumerate(lines):
+        if not line.startswith("|") or not line.endswith("|"):
+            continue
+        cells = [c.strip() for c in line.split("|")[1:-1]]
+        if not cells:
+            continue
+        if i == 0:
+            headers = cells
+        elif "---" not in "".join(cells):
+            rows.append(cells)
+    return headers, rows
+
+
+@mcp.tool(
+    name="export_create_file",
+    description=(
+        "Cria um arquivo Excel (.xlsx) ou CSV a partir de dados tabulares. "
+        "Use quando o usuário pedir para exportar, baixar ou gerar planilha/Excel/CSV. "
+        "O parâmetro 'data' pode ser: (1) tabela markdown (ex: saída de vendas_export_data_slice), "
+        "ou (2) JSON: array de objetos [{\"col\":\"val\"}] ou array de arrays [[\"h1\",\"h2\"],[\"a\",\"b\"]]. "
+        "Retorna a URL para download do arquivo gerado."
+    ),
+)
+async def export_create_file(
+    data: str,
+    format: str = "xlsx",
+    filename: Optional[str] = None,
+) -> str:
+    """
+    Args:
+        data: Tabela markdown ou JSON (array de objetos ou array de arrays).
+        format: 'xlsx' ou 'csv'.
+        filename: Nome base do arquivo (sem extensão). Opcional.
+    """
+    import csv
+    from datetime import datetime
+
+    format = (format or "xlsx").lower()
+    if format not in ("xlsx", "csv"):
+        return "❌ Formato inválido. Use 'xlsx' ou 'csv'."
+
+    headers = []
+    rows = []
+
+    data = data.strip()
+    if data.startswith("["):
+        try:
+            parsed = json.loads(data)
+            if not parsed:
+                return "❌ Dados vazios."
+            if isinstance(parsed[0], dict):
+                headers = list(parsed[0].keys())
+                rows = [[str(r.get(h, "")) for h in headers] for r in parsed]
+            elif isinstance(parsed[0], (list, tuple)):
+                headers = [str(x) for x in parsed[0]]
+                rows = [[str(x) for x in r] for r in parsed[1:]]
+            else:
+                return "❌ JSON deve ser array de objetos ou array de arrays."
+        except json.JSONDecodeError as e:
+            return f"❌ JSON inválido: {e}"
+    else:
+        headers, rows = _parse_markdown_table(data)
+        if not headers:
+            return "❌ Não foi possível extrair tabela dos dados. Use markdown (| col | col |) ou JSON."
+
+    os.makedirs(EXPORTS_DIR, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    base = filename or "export"
+    base = "".join(c for c in base if c.isalnum() or c in "._- ")[:50]
+    if not base:
+        base = "export"
+
+    if format == "csv":
+        fname = f"{base}_{ts}.csv"
+        path = os.path.join(EXPORTS_DIR, fname)
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(headers)
+            w.writerows(rows)
+    else:
+        from openpyxl import Workbook
+
+        fname = f"{base}_{ts}.xlsx"
+        path = os.path.join(EXPORTS_DIR, fname)
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Dados"
+        ws.append(headers)
+        for r in rows:
+            ws.append(r)
+        wb.save(path)
+
+    url = f"/exports/{fname}"
+    return f"✅ Arquivo gerado: [{fname}]({url})\n\nClique no link para baixar."
+
+
 @mcp.tool(
     name="vendas_cash_flow_generate",
     description=(

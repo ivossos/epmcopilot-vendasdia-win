@@ -1,6 +1,4 @@
 import { useState, useMemo, useEffect } from 'react'
-import D3BarChart from './charts/D3BarChart'
-import D3DonutChart from './charts/D3DonutChart'
 
 // ── Formatters ───────────────────────────────────────────────────────────────
 const fmtR = (v) => {
@@ -229,101 +227,10 @@ export default function TradeMktDashboard() {
       .sort()
   }, [data])
 
-  // ── Short label helper ──────────────────────────────────────────────────────
-  const shortLabel = (s) => {
-    if (!s) return ''
-    // Keep the store code (e.g. "SVG0001") + city to ensure uniqueness
-    let m = s.match(/([A-Z]+\d+)\s*-\s*(.+)/i)
-    if (m) return (m[1] + ' ' + m[2]).slice(0, 18)
-    return s.slice(0, 18)
-  }
-
   const displayLabel = (s) => {
     if (!s) return ''
     return s
   }
-
-  // ── Chart ───────────────────────────────────────────────────────────────────
-  const chartData = useMemo(() => {
-    const rows = currentRows.slice(0, 15)
-    const colors = rows.map((r) => {
-      if (r.pct_ating != null) return r.pct_ating >= 1 ? '#16a34a' : r.pct_ating >= 0.9 ? '#d97706' : '#dc2626'
-      if (r.delta_aa != null) return r.delta_aa >= 0 ? '#16a34a' : r.delta_aa >= -0.05 ? '#d97706' : '#dc2626'
-      return '#3b82f6'
-    })
-    const datasets = view === 'filial'
-      ? [
-          {
-            label: 'Venda Realizado FY26',
-            data: rows.map((r) => (r.venda || 0) / 1e6),
-            backgroundColor: colors,
-            borderRadius: 4,
-            borderSkipped: false,
-          },
-          {
-            label: 'Orçado FY26',
-            data: rows.map((r) => (r.cota || 0) / 1e6),
-            backgroundColor: 'rgba(148,163,184,0.3)',
-            borderColor: 'rgba(148,163,184,0.6)',
-            borderWidth: 1,
-            borderRadius: 4,
-            borderSkipped: false,
-          },
-        ]
-      : [
-          {
-            label: 'Orçado FY26',
-            data: rows.map((r) => (r.cota || 0) / 1e6),
-            backgroundColor: colors,
-            borderRadius: 4,
-            borderSkipped: false,
-          },
-          {
-            label: 'Realizado FY25 (AA)',
-            data: rows.map((r) => (r.venda_aa || 0) / 1e6),
-            backgroundColor: 'rgba(148,163,184,0.3)',
-            borderColor: 'rgba(148,163,184,0.6)',
-            borderWidth: 1,
-            borderRadius: 4,
-            borderSkipped: false,
-          },
-        ]
-    return { labels: rows.map((r) => shortLabel(r.label)), datasets }
-  }, [currentRows, view])
-
-  // ── Donut ───────────────────────────────────────────────────────────────────
-  const donutData = useMemo(() => {
-    if (view === 'filial') {
-      const rows = currentRows.filter((r) => r.pct_ating != null)
-      return {
-        labels: ['≥ 100%', '90–99%', '< 90%'],
-        datasets: [{
-          data: [
-            rows.filter((r) => r.pct_ating >= 1).length,
-            rows.filter((r) => r.pct_ating >= 0.9 && r.pct_ating < 1).length,
-            rows.filter((r) => r.pct_ating < 0.9).length,
-          ],
-          backgroundColor: ['#16a34a', '#d97706', '#dc2626'],
-          borderWidth: 0,
-          hoverOffset: 6,
-        }],
-      }
-    }
-    const rows = currentRows.filter((r) => r.delta_aa != null)
-    return {
-      labels: ['▲ vs AA', '≈ AA', '▼ vs AA'],
-      datasets: [{
-        data: [
-          rows.filter((r) => r.delta_aa > 0.02).length,
-          rows.filter((r) => Math.abs(r.delta_aa) <= 0.02).length,
-          rows.filter((r) => r.delta_aa < -0.02).length,
-        ],
-        backgroundColor: ['#16a34a', '#d97706', '#dc2626'],
-        borderWidth: 0,
-        hoverOffset: 6,
-      }],
-    }
-  }, [currentRows, view])
 
   const viewTitle = {
     filial: 'Acompanhamento Diário de Vendas por Filial',
@@ -510,44 +417,8 @@ export default function TradeMktDashboard() {
         </div>
       </div>
 
-      {/* ── Chart + Table layout ── */}
+      {/* ── Table layout ── */}
       <div className="tm2-body">
-
-        {/* ── Chart panel ── */}
-        <div className="tm2-chart-panel">
-          <div className="tm2-panel-hdr">
-            <h3>Desempenho de Vendas</h3>
-            <span className="tm2-panel-sub">
-              {view === 'filial'
-                ? `FY26 Real vs Orçado · ${mesFilter !== 'all' ? mesFilter : 'Acumulado'}`
-                : anoFilter === 'FY2025'
-                  ? `FY25 Realizado vs FY26 Orçado · ${mesFilter !== 'all' ? mesFilter : 'Acumulado'}`
-                  : `FY26 Orçado vs FY25 Realizado · ${mesFilter !== 'all' ? mesFilter : 'Acumulado'}`}
-            </span>
-          </div>
-
-          <div className="tm2-charts-inner">
-            <div className="tm2-bar-wrap">
-              <D3BarChart
-                labels={chartData.labels}
-                datasets={chartData.datasets}
-              />
-            </div>
-
-            <div className="tm2-donut-wrap">
-              <div className="tm2-donut-title">
-                {view === 'filial' ? 'Atingimento FY26' : 'Var. vs AA'}
-              </div>
-              <div className="tm2-donut-chart">
-                <D3DonutChart
-                  labels={donutData.labels}
-                  datasets={donutData.datasets}
-                  options={{ legend: true }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
 
         {/* ── Table panel ── */}
         <div className="tm2-table-panel">

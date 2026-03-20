@@ -24,22 +24,32 @@ const fmtDateFull = (iso) => {
 
 // ─── Narrative Builder ───────────────────────────────────────────────────────
 
-function buildNarratives(allDays, monthly, kpis, opening, closing, minBal, minBalDay) {
+/** @param {object} periodMetrics — janela atual (30/60/90d ou horizonte completo na visão mensal) */
+function buildNarratives(periodMetrics, monthly, kpis) {
+  const {
+    days: allDays,
+    periodDays,
+    totalOut,
+    net,
+    closing,
+    opening,
+    minBal,
+    minBalDay,
+    avgDailyOutflow,
+  } = periodMetrics
   if (!allDays.length || !kpis) return []
-  const avgDailyOutflow = (kpis.total_outflow_90d || 0) / 90
 
   const narratives = []
 
   // 1 — Posição Geral
   const variation = opening !== 0 ? (closing - opening) / opening * 100 : 0
-  const net = kpis.net_cash_flow_90d || 0
   narratives.push({
     id: 'posicao-geral',
     icon: closing >= opening ? '📈' : '📉',
-    title: 'Posição Geral — 90 dias',
+    title: `Posição Geral — ${periodDays} dias`,
     severity: closing >= opening ? 'ok' : 'warn',
     body: variation >= 0
-      ? `Projeção aponta saldo de ${fmtR(closing)} ao final do horizonte, ${variation.toFixed(1)}% acima do saldo de abertura. A operação gera ${fmtR(net)} líquidos nos próximos 90 dias.`
+      ? `Projeção aponta saldo de ${fmtR(closing)} ao final dos ${periodDays} dias, ${variation.toFixed(1)}% em relação ao saldo de abertura. A operação gera ${fmtR(net)} líquidos nesse período.`
       : `Saldo de fechamento projetado em ${fmtR(closing)}, ${Math.abs(variation).toFixed(1)}% abaixo da abertura. Revise premissas de receita ou antecipe linhas de crédito.`,
   })
 
@@ -55,7 +65,7 @@ function buildNarratives(allDays, monthly, kpis, opening, closing, minBal, minBa
   } else {
     minIcon = '✅'; minSeverity = 'ok'
     const coverDays = avgDailyOutflow > 0 ? (minBal / avgDailyOutflow).toFixed(0) : '—'
-    minBody = `Saldo nunca abaixo de ${fmtR(minBal)} (em ${fmtDateFull(minBalDay?.date || '')}), equivalente a ${coverDays} dias de saídas médias. Posição de liquidez confortável.`
+    minBody = `Saldo nunca abaixo de ${fmtR(minBal)} (em ${fmtDateFull(minBalDay?.date || '')}), equivalente a ${coverDays} dias de saídas médias do período. Posição de liquidez confortável.`
   }
   narratives.push({ id: 'saldo-minimo', icon: minIcon, title: 'Saldo Mínimo Projetado', severity: minSeverity, body: minBody })
 
@@ -63,11 +73,11 @@ function buildNarratives(allDays, monthly, kpis, opening, closing, minBal, minBa
   const nextTax     = allDays.find(r => r.outflow_taxes > 100_000)
   const nextPayroll = allDays.find(r => r.outflow_payroll > 100_000)
   const totalTaxes  = allDays.reduce((s, r) => s + (r.outflow_taxes || 0), 0)
-  const taxPct = (kpis.total_outflow_90d || 0) > 0 ? (totalTaxes / kpis.total_outflow_90d * 100).toFixed(1) : '0.0'
+  const taxPct = totalOut > 0 ? (totalTaxes / totalOut * 100).toFixed(1) : '0.0'
   const lines = []
   if (nextTax)     lines.push(`Impostos: ${fmtR(nextTax.outflow_taxes)} em ${fmtDateFull(nextTax.date)}`)
   if (nextPayroll) lines.push(`Folha: ${fmtR(nextPayroll.outflow_payroll)} em ${fmtDateFull(nextPayroll.date)}`)
-  lines.push(`Total fiscal 90d: ${fmtR(totalTaxes)} (${taxPct}% das saídas)`)
+  lines.push(`Total fiscal no período: ${fmtR(totalTaxes)} (${taxPct}% das saídas)`)
   narratives.push({ id: 'pressoes', icon: '📅', title: 'Próximas Obrigações Relevantes', severity: 'info', body: lines.join(' · ') })
 
   // 4 — Ciclo Financeiro
@@ -98,7 +108,7 @@ function buildNarratives(allDays, monthly, kpis, opening, closing, minBal, minBa
     })
   }
 
-  // 6 — Cobertura de Liquidez
+  // 6 — Cobertura de Liquidez (ritmo médio de saída = período selecionado)
   const coverageDays = avgDailyOutflow > 0 ? closing / avgDailyOutflow : 0
   const reservaLabel = coverageDays > 30 ? 'Reserva robusta.' : 'Reserva enxuta — monitore sazonalidades.'
   narratives.push({
@@ -106,7 +116,7 @@ function buildNarratives(allDays, monthly, kpis, opening, closing, minBal, minBa
     icon: '🛡️',
     title: 'Cobertura de Liquidez',
     severity: 'info',
-    body: `Com o saldo de fechamento de ${fmtR(closing)}, a empresa cobre ${coverageDays.toFixed(0)} dias de saídas operacionais ao ritmo atual (${fmtR(avgDailyOutflow)}/dia). ${reservaLabel}`,
+    body: `Com o saldo de fechamento de ${fmtR(closing)} (fim dos ${periodDays} dias), a empresa cobre ${coverageDays.toFixed(0)} dias de saídas ao ritmo médio do período (${fmtR(avgDailyOutflow)}/dia). ${reservaLabel}`,
   })
 
   return narratives
@@ -199,20 +209,12 @@ export default function CashFlowDashboard() {
     },
   ], [visibleDays])
 
+  // D3LineChart só aceita backgroundColor string (não callback Chart.js)
   const cumulativeDataset = useMemo(() => [{
     label: 'Saldo de Caixa',
     data: visibleDays.map(r => r.cash_balance / 1e6),
     borderColor: '#c41e3a',
-    backgroundColor: (ctx) => {
-      // Fill green above zero, red below
-      const chart = ctx.chart
-      const { ctx: c, chartArea } = chart
-      if (!chartArea) return 'rgba(196,30,58,0.1)'
-      const grad = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom)
-      grad.addColorStop(0, 'rgba(34,197,94,0.15)')
-      grad.addColorStop(1, 'rgba(239,68,68,0.15)')
-      return grad
-    },
+    backgroundColor: 'rgba(196,30,58,0.12)',
     fill: true,
     tension: 0.4,
     pointRadius: 0,
@@ -382,16 +384,56 @@ export default function CashFlowDashboard() {
     },
   }
 
+  // Janela analítica: 30/60/90 dias (diário/semanal) ou horizonte completo (mensal)
+  const periodMetrics = useMemo(() => {
+    if (!allDaysAdjusted.length) {
+      return {
+        days: [],
+        periodDays: 0,
+        totalIn: 0,
+        totalOut: 0,
+        net: 0,
+        closing: 0,
+        opening: effectiveOpening,
+        minBal: 0,
+        minBalDay: null,
+        avgDailyOutflow: 0,
+        endDateLabel: '',
+      }
+    }
+    const slice =
+      view === 'monthly'
+        ? allDaysAdjusted
+        : allDaysAdjusted.slice(0, showDays)
+    const n = slice.length
+    const totalIn = slice.reduce((s, r) => s + (r.inflow_total || 0), 0)
+    const totalOut = slice.reduce((s, r) => s + (r.outflow_total || 0), 0)
+    const net = slice.reduce((s, r) => s + (r.net_cash_flow || 0), 0)
+    const closing = slice[n - 1].cash_balance
+    const opening = effectiveOpening
+    const minBal = Math.min(...slice.map(r => r.cash_balance))
+    const minBalDay = slice.find(r => r.cash_balance === minBal) || null
+    const endDateLabel = slice[n - 1].date
+    return {
+      days: slice,
+      periodDays: n,
+      totalIn,
+      totalOut,
+      net,
+      closing,
+      opening,
+      minBal,
+      minBalDay,
+      avgDailyOutflow: n ? totalOut / n : 0,
+      endDateLabel,
+    }
+  }, [allDaysAdjusted, view, showDays, effectiveOpening])
+
   // Narrative panel — must be computed before any early returns (Rules of Hooks)
   const narratives = useMemo(() => {
-    if (!allDaysAdjusted.length || !data) return []
-    const _kpis      = data.kpis || {}
-    const _closing   = allDaysAdjusted[allDaysAdjusted.length - 1].cash_balance
-    const _minBal    = Math.min(...allDaysAdjusted.map(r => r.cash_balance))
-    const _minBalDay = allDaysAdjusted.find(r => r.cash_balance === _minBal)
-    return buildNarratives(allDaysAdjusted, data.monthly ?? [], _kpis,
-                           effectiveOpening, _closing, _minBal, _minBalDay)
-  }, [allDaysAdjusted, data, effectiveOpening])
+    if (!data) return []
+    return buildNarratives(periodMetrics, data.monthly ?? [], data.kpis || {})
+  }, [periodMetrics, data])
 
   // ─── Render ──────────────────────────────────────────────────────────────────
 
@@ -409,14 +451,16 @@ export default function CashFlowDashboard() {
     )
   }
 
-  const kpis          = data.kpis || {}
-  const netPositive   = (kpis.net_cash_flow_90d || 0) >= 0
-
-  // Recompute min/closing from adjusted days
-  const closingBalance = allDaysAdjusted.length ? allDaysAdjusted[allDaysAdjusted.length - 1].cash_balance : 0
-  const minBalance     = allDaysAdjusted.length ? Math.min(...allDaysAdjusted.map(r => r.cash_balance)) : 0
-  const minBalDay      = allDaysAdjusted.find(r => r.cash_balance === minBalance)
-  const minIsNegative  = minBalance < 0
+  const kpis = data.kpis || {}
+  const netPositive = (periodMetrics.net || 0) >= 0
+  const closingBalance = periodMetrics.closing
+  const minBalance = periodMetrics.minBal
+  const minBalDay = periodMetrics.minBalDay
+  const minIsNegative = minBalance < 0
+  const periodLabelShort =
+    view === 'monthly'
+      ? `${periodMetrics.periodDays} dias (horizonte)`
+      : `${showDays} dias`
 
   return (
     <div className="cf-root">
@@ -451,7 +495,9 @@ export default function CashFlowDashboard() {
         <div className={`cf-kpi-card ${closingBalance >= 0 ? 'cf-blue' : 'cf-orange'}`}>
           <div className="cf-kpi-label">Saldo Fechamento</div>
           <div className="cf-kpi-value">{fmtR(closingBalance)}</div>
-          <div className="cf-kpi-sub">Caixa em {data.end_date}</div>
+          <div className="cf-kpi-sub">
+            Fim do período · {periodMetrics.endDateLabel ? fmtDateFull(periodMetrics.endDateLabel) : data.end_date}
+          </div>
         </div>
         <div className={`cf-kpi-card ${minIsNegative ? 'cf-orange' : 'cf-green'}`}>
           <div className="cf-kpi-label">Saldo Mínimo</div>
@@ -459,19 +505,21 @@ export default function CashFlowDashboard() {
           <div className="cf-kpi-sub">{minBalDay ? `Pico em ${fmtDate(minBalDay.date)}` : '—'}</div>
         </div>
         <div className="cf-kpi-card cf-green">
-          <div className="cf-kpi-label">Entradas 90d</div>
-          <div className="cf-kpi-value">{fmtR(kpis.total_inflow_90d || 0)}</div>
-          <div className="cf-kpi-sub">Recebimentos projetados</div>
+          <div className="cf-kpi-label">Entradas</div>
+          <div className="cf-kpi-value">{fmtR(periodMetrics.totalIn)}</div>
+          <div className="cf-kpi-sub">Período: {periodLabelShort}</div>
         </div>
         <div className="cf-kpi-card cf-red">
-          <div className="cf-kpi-label">Saídas 90d</div>
-          <div className="cf-kpi-value">{fmtR(kpis.total_outflow_90d || 0)}</div>
-          <div className="cf-kpi-sub">Desembolsos projetados</div>
+          <div className="cf-kpi-label">Saídas</div>
+          <div className="cf-kpi-value">{fmtR(periodMetrics.totalOut)}</div>
+          <div className="cf-kpi-sub">Período: {periodLabelShort}</div>
         </div>
         <div className={`cf-kpi-card ${netPositive ? 'cf-purple' : 'cf-orange'}`}>
-          <div className="cf-kpi-label">Geração de Caixa 90d</div>
-          <div className="cf-kpi-value">{fmtR(kpis.net_cash_flow_90d || 0)}</div>
-          <div className="cf-kpi-sub">{netPositive ? 'Geração positiva' : 'Consome caixa'}</div>
+          <div className="cf-kpi-label">Geração de Caixa</div>
+          <div className="cf-kpi-value">{fmtR(periodMetrics.net)}</div>
+          <div className="cf-kpi-sub">
+            {netPositive ? 'Líquido positivo' : 'Consome caixa'} · {periodLabelShort}
+          </div>
         </div>
         <div className="cf-kpi-card cf-gray">
           <div className="cf-kpi-label">PMR</div>
@@ -482,25 +530,6 @@ export default function CashFlowDashboard() {
           <div className="cf-kpi-label">PMP</div>
           <div className="cf-kpi-value">{(kpis.avg_supplier_payment_days || 0).toFixed(0)}d</div>
           <div className="cf-kpi-sub">Prazo médio pagamento</div>
-        </div>
-      </div>
-
-      {/* ── Narrative Panel ─────────────────────────────────────────────────── */}
-      <div className="cf-narrative-panel">
-        <h3 className="cf-narrative-heading">
-          <span>🤖</span> Análise Automatizada
-          <span className="cf-narrative-sub">Baseada nos dados EPBCS · {data.reference_date}</span>
-        </h3>
-        <div className="cf-narrative-grid">
-          {narratives.map(n => (
-            <div key={n.id} className={`cf-narrative-card cf-narr-${n.severity}`}>
-              <div className="cf-narr-header">
-                <span className="cf-narr-icon">{n.icon}</span>
-                <span className="cf-narr-title">{n.title}</span>
-              </div>
-              <p className="cf-narr-body">{n.body}</p>
-            </div>
-          ))}
         </div>
       </div>
 
@@ -517,7 +546,7 @@ export default function CashFlowDashboard() {
             </button>
           ))}
         </div>
-        {view === 'daily' && (
+        {(view === 'daily' || view === 'weekly') && (
           <div className="cf-tab-group">
             {[30, 60, 90].map(n => (
               <button
@@ -629,6 +658,27 @@ export default function CashFlowDashboard() {
           </div>
         </div>
       )}
+
+      {/* ── Narrative Panel (abaixo do gráfico) ─────────────────────────────── */}
+      <div className="cf-narrative-panel">
+        <h3 className="cf-narrative-heading">
+          <span>🤖</span> Análise Automatizada
+          <span className="cf-narrative-sub">
+            Período: {periodLabelShort} · EPBCS · ref. {data.reference_date}
+          </span>
+        </h3>
+        <div className="cf-narrative-grid">
+          {narratives.map(n => (
+            <div key={n.id} className={`cf-narrative-card cf-narr-${n.severity}`}>
+              <div className="cf-narr-header">
+                <span className="cf-narr-icon">{n.icon}</span>
+                <span className="cf-narr-title">{n.title}</span>
+              </div>
+              <p className="cf-narr-body">{n.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── Two-column: Detail table + Obligations ───────────────────────────── */}
       <div className="cf-two-col">

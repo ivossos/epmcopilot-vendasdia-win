@@ -40,11 +40,16 @@ export default function D3LineChart({ labels, datasets, options = {} }) {
       .domain(labels)
       .range([0, width])
 
-    const allValues = datasets.flatMap(d => d.data).filter(v => v !== null)
-    const yScale = d3
-      .scaleLinear()
-      .domain([0, Math.max(...allValues, 1)])
-      .range([height, 0])
+    const nums = datasets
+      .flatMap(d => d.data || [])
+      .filter(v => v != null && Number.isFinite(v))
+    const minV = nums.length ? Math.min(...nums) : 0
+    const maxV = nums.length ? Math.max(...nums) : 1
+    const low = Math.min(0, minV)
+    const high = Math.max(1, maxV)
+    const yScale = d3.scaleLinear().domain([low, high]).nice().range([height, 0])
+    const rawZ = yScale(0)
+    const yZero = Number.isFinite(rawZ) ? Math.min(Math.max(rawZ, 0), height) : height
 
     // Line generator
     const line = d3.line()
@@ -64,14 +69,27 @@ export default function D3LineChart({ labels, datasets, options = {} }) {
         .attr('x2', '0%')
         .attr('y1', '0%')
         .attr('y2', '100%')
-      gradient.append('stop').attr('offset', '0%').attr('stop-color', dataset.backgroundColor?.replace(/[\d.]+\)/, '0.3)') || 'rgba(196,30,58,0.3)')
-      gradient.append('stop').attr('offset', '100%').attr('stop-color', dataset.backgroundColor?.replace(/[\d.]+\)/, '0.05)') || 'rgba(196,30,58,0.05)')
+      // Chart.js-style callback backgrounds are not supported — use string or default
+      const baseFill =
+        typeof dataset.backgroundColor === 'string'
+          ? dataset.backgroundColor
+          : 'rgba(196,30,58,0.15)'
+      const stopTop =
+        typeof baseFill === 'string' && baseFill.includes('rgba')
+          ? baseFill.replace(/[\d.]+\)\s*$/, '0.35)')
+          : 'rgba(196,30,58,0.3)'
+      const stopBot =
+        typeof baseFill === 'string' && baseFill.includes('rgba')
+          ? baseFill.replace(/[\d.]+\)\s*$/, '0.06)')
+          : 'rgba(196,30,58,0.05)'
+      gradient.append('stop').attr('offset', '0%').attr('stop-color', stopTop)
+      gradient.append('stop').attr('offset', '100%').attr('stop-color', stopBot)
 
-      // Area
+      // Area (baseline at y=0 when visible, else bottom of plot)
       if (dataset.fill) {
         const area = d3.area()
           .x((d, i) => xScale(labels[i]))
-          .y0(height)
+          .y0(yZero)
           .y1(d => yScale(d))
           .defined(d => d !== null && d !== undefined)
 

@@ -1,6 +1,6 @@
 {
-  "opening_balance": 135000000,
-  "budget_weight": 1,
+  "opening_balance": 0,
+  "budget_weight": 0.3,
   "collection": {
     "pix_cash_pct": 0.6,
     "card_pct": 0.3,
@@ -63,6 +63,6 @@
     "5": 1.08
   },
   "payroll_fraction": 0.35,
-  "despesa_floor_pct": 0.13,
+  "despesa_floor_pct": 0.17,
   "comissao_floor_pct": 0.008
 }
