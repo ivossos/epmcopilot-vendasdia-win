@@ -275,7 +275,7 @@ export default function DesempenhoGauges() {
         <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>⚠️</div>
         <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>Dados não encontrados</p>
         <p style={{ color: '#64748b', fontSize: '0.9rem' }}>
-          Execute: <code style={S.code}>python3 scripts/parse_acompanhamento_diario.py</code>
+          Execute: <code style={S.code}>python scripts/parse_acompanhamento_diario.py</code>
         </p>
       </div>
     )

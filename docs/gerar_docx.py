@@ -180,12 +180,12 @@ doc.add_paragraph()
 h2("Atualização dos dados")
 body("Scripts a rodar para atualizar cada fonte (todos gravam direto no SQLite):")
 code(
-    "python3 scripts/fetch_historical_data.py        # FY24+FY25 — só na primeira vez ou --force\n"
-    "python3 scripts/fetch_current_data.py           # FY26 — rodar diariamente\n"
-    "python3 scripts/fetch_vendasdia_data.py         # acompanhamento diário\n"
-    "python3 scripts/fetch_produtos_data.py          # análise de produtos\n"
-    "python3 scripts/export_trade_mkt_json.py        # trade marketing\n"
-    "python3 scripts/generate_cash_flow_forecast.py  # previsão de caixa"
+    "python scripts/fetch_historical_data.py        # FY24+FY25 — só na primeira vez ou --force\n"
+    "python scripts/fetch_current_data.py           # FY26 — rodar diariamente\n"
+    "python scripts/fetch_vendasdia_data.py         # acompanhamento diário\n"
+    "python scripts/fetch_produtos_data.py          # análise de produtos\n"
+    "python scripts/export_trade_mkt_json.py        # trade marketing\n"
+    "python scripts/generate_cash_flow_forecast.py  # previsão de caixa"
 )
 
 # ── Por que esta arquitetura ──────────────────────────────────────────────────
@@ -202,13 +202,13 @@ doc.add_paragraph()
 h2("Como iniciar")
 code(
     "# 1. API de dados (FastAPI)\n"
-    "python3 scripts/api_server.py\n"
+    "python scripts/api_server.py\n"
     "# → http://127.0.0.1:8000\n\n"
     "# 2. Dashboard (React + Vite)\n"
     "cd dashboard-react && npm install && npm run dev\n"
     "# → http://localhost:5173\n\n"
     "# 3. Chat com EPBCS ao vivo (opcional)\n"
-    "python3 epbcs_vendas_mcp_http.py\n"
+    "python epbcs_vendas_mcp_http.py\n"
     "# → http://127.0.0.1:3001"
 )
 

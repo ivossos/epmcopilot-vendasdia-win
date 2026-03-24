@@ -144,7 +144,7 @@ export default function CashFlowDashboard() {
         setLoading(false)
       })
       .catch(() => {
-        setError('Execute: python3 scripts/generate_cash_flow_forecast.py')
+        setError('Execute: python scripts/generate_cash_flow_forecast.py')
         setLoading(false)
       })
   }, [])
@@ -446,7 +446,7 @@ export default function CashFlowDashboard() {
       <div className="cf-error">
         <h3>Dados não encontrados</h3>
         <p>{error || 'Arquivo cash_flow_forecast.json não encontrado.'}</p>
-        <code>python3 scripts/generate_cash_flow_forecast.py</code>
+        <code>python scripts/generate_cash_flow_forecast.py</code>
       </div>
     )
   }

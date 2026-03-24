@@ -401,7 +401,7 @@ export default function AcompanhamentoDiario() {
       <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1rem' }}>
         Execute o script para gerar os dados:
       </p>
-      <code style={T.code}>python3 scripts/parse_acompanhamento_diario.py</code>
+      <code style={T.code}>python scripts/parse_acompanhamento_diario.py</code>
     </div>
   )
 

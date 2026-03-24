@@ -1,14 +1,14 @@
-# EPM Copilot — Nova Arquitetura do Sistema
+# EPM Copilot — Nova Arquitetura do Sistema (Windows)
 
 **Grupo Savegnago · TI · Março 2026**
 
-> **Status: Aprovado — esta é a arquitetura oficial adotada a partir de março de 2026.**
+> **Status: Aprovado — versão Windows. Esta é a distribuição oficial para estações Windows do Grupo Savegnago.**
 
 ---
 
 ## O que é
 
-Dashboard interno de vendas com assistente de IA integrado ao Oracle EPBCS. Esta arquitetura substitui o dashboard legado (`dashboard/index.html`) e passa a ser a plataforma padrão de análise de vendas do Grupo Savegnago.
+Dashboard interno de vendas com assistente de IA integrado ao Oracle EPBCS. Esta versão é adaptada para ambiente **Windows 10/11** e substitui o dashboard legado. Usa `python` (não `python3`) e inclui scripts `.bat` / `.ps1` para inicialização.
 
 ---
 
@@ -185,12 +185,12 @@ Endpoints de chat (mantidos no Vite middleware por dependerem do SDK Node.js):
 Scripts a rodar para atualizar cada fonte:
 
 ```bash
-python3 scripts/fetch_historical_data.py      # FY24+FY25 — rodar só na primeira vez ou com --force
-python3 scripts/fetch_current_data.py         # FY26 — rodar diariamente
-python3 scripts/fetch_vendasdia_data.py       # acompanhamento diário
-python3 scripts/fetch_produtos_data.py        # análise de produtos
-python3 scripts/export_trade_mkt_json.py      # trade marketing
-python3 scripts/generate_cash_flow_forecast.py  # previsão de caixa
+python scripts/fetch_historical_data.py      # FY24+FY25 — rodar só na primeira vez ou com --force
+python scripts/fetch_current_data.py         # FY26 — rodar diariamente
+python scripts/fetch_vendasdia_data.py       # acompanhamento diário
+python scripts/fetch_produtos_data.py        # análise de produtos
+python scripts/export_trade_mkt_json.py      # trade marketing
+python scripts/generate_cash_flow_forecast.py  # previsão de caixa
 ```
 
 Todos os scripts gravam direto no SQLite. Nenhum arquivo JSON intermediário.
@@ -217,29 +217,50 @@ Esta arquitetura foi escolhida após avaliação das alternativas (Power BI emba
 
 ## Como iniciar
 
-```bash
-# 1. API de dados (FastAPI)
-python3 scripts/api_server.py
-# → http://127.0.0.1:8000
+**Opção 1 — script automático (recomendado):**
 
-# 2. Dashboard (React + Vite)
-cd dashboard-react && npm install && npm run dev
-# → http://localhost:5173
+```bat
+REM CMD
+start.bat
 
-# 3. Chat com acesso ao EPBCS ao vivo (opcional)
-python3 epbcs_vendas_mcp_http.py
-# → http://127.0.0.1:3001
+REM PowerShell
+.\start.ps1
+
+REM Com MCP server (acesso ao EPBCS em tempo real):
+start.bat --mcp
+.\start.ps1 -Mcp
+```
+
+**Opção 2 — manual (um terminal por serviço):**
+
+```bat
+REM Terminal 1 — FastAPI
+python scripts\api_server.py
+
+REM Terminal 2 — Dashboard
+cd dashboard-react
+npm run dev
+
+REM Terminal 3 — MCP (opcional)
+python epbcs_vendas_mcp_http.py
+```
+
+**Atualizar dados do EPBCS:**
+
+```bat
+update_data.bat
 ```
 
 ---
 
-## Requisitos
+## Requisitos (Windows)
 
-| Requisito | Versão mínima |
+| Requisito | Versão / Observação |
 |---|---|
-| Node.js | 20+ |
-| Python | 3.10+ |
-| fastapi + uvicorn | pip install fastapi uvicorn |
+| Windows | 10 ou 11 (64-bit) |
+| Node.js | 20+ — [nodejs.org](https://nodejs.org) |
+| Python | 3.10+ — [python.org](https://python.org) — marcar **"Add to PATH"** na instalação |
+| fastapi + uvicorn | `pip install fastapi uvicorn` |
 | Acesso à rede (EPBCS) | rede interna |
 | ANTHROPIC_API_KEY | chave válida em `.env.local` |
 
