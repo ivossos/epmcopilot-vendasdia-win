@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
 EPBCS Vendas MCP Server
@@ -31,10 +32,17 @@ Instalação no Claude Desktop (claude_desktop_config.json):
     }
 """
 
+import sys
 import os
 import json
 import base64
 import sqlite3 as _sqlite3
+
+# Ensure UTF-8 output on Windows
+if sys.stdout.encoding != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if sys.stderr.encoding != "utf-8":
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 from typing import Optional, Dict, List, Any
 
 import httpx
@@ -1512,7 +1520,7 @@ async def vendas_cash_flow_generate() -> str:
 if __name__ == "__main__":
     if not USER or not PASSWD:
         print(
-            "⚠️  Configure as variáveis de ambiente:\n"
+            "AVISO: Configure as variaveis de ambiente:\n"
             "   EPBCS_VENDAS_URL, EPBCS_VENDAS_USER, EPBCS_VENDAS_PASS"
         )
     mcp.run(transport="stdio")

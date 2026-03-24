@@ -9,6 +9,8 @@ import DesempenhoGauges from './DesempenhoGauges'
 import ProdutosDashboard from './ProdutosDashboard'
 import ChatHistoryPage from './ChatHistoryPage'
 import StitchScreen from './CategoryDeepdive'
+import AnaliseCategorias from './AnaliseCategorias'
+import PerformanceRegional from './PerformanceRegional'
 import D3LineChart from './charts/D3LineChart'
 import D3RadarChart from './charts/D3RadarChart'
 import './App.css'
@@ -466,15 +468,15 @@ function App() {
   }
 
   if (activeTab === 'perf-regional') {
-    return (<div><AppHeader /><StitchScreen src="/stitch/performance-regional.html" title="Performance Regional" /></div>)
+    return (<div><AppHeader /><main className="container"><PerformanceRegional globalYear={globalYear} globalMonth={globalMonth} /></main></div>)
   }
 
   if (activeTab === 'analise-cat') {
-    return (<div><AppHeader /><StitchScreen src="/stitch/analise-categoria.html" title="Análise de Categoria" /></div>)
+    return (<div><AppHeader /><main className="container"><AnaliseCategorias globalYear={globalYear} globalMonth={globalMonth} /></main></div>)
   }
 
   if (activeTab === 'gestao-estoque') {
-    return (<div><AppHeader /><StitchScreen src="/stitch/gestao-estoque.html" title="Gestão de Estoque" /></div>)
+    return (<div><AppHeader /><main className="container"><AnaliseCategorias globalYear={globalYear} globalMonth={globalMonth} /></main></div>)
   }
 
   if (activeTab === 'config') {
