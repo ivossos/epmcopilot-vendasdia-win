@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph BROWSER["Navegador"]
+        subgraph TABS["Abas"]
+            T1["Vendas Dia"]
+            T2["Produtos"]
+            T3["Vendas e KPIs"]
+            T4["Desempenho Gauges"]
+            T5["Fluxo de Caixa 90d"]
+            T6["Trade Mkt"]
+            T7["Perf. Regional"]
+            T8["Analise Cat."]
+        end
+        CHAT["Chat IA (flutuante)"]
+        FILTERS["Filtros globais\nAno . Mes . Cenario . Filial"]
+    end
+
+    subgraph FASTAPI["FastAPI :8000"]
+        A1["/api/current_data\nfact_vendas FY24+FY25+FY26"]
+        A2["/api/dashboard/vendasdia"]
+        A3["/api/dashboard/trademkt"]
+        A4["/api/dashboard/produtos"]
+        A5["/api/cash-flow"]
+        A6["/api/generate"]
+    end
+
+    CHAT_API["/api/chat - Vite middleware\nClaude Opus + MCP"]
+
+    T1 --> A2
+    T2 --> A4
+    T3 --> A1
+    T4 --> A1
+    T5 --> A5
+    T6 --> A3
+    T7 --> A1
+    T8 --> A1
+    CHAT --> CHAT_API
+    FILTERS -.->|filtra| TABS

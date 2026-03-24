@@ -645,6 +645,20 @@ def generate(opening_balance: float = _DEFAULT_OPENING_BALANCE):
     with open(OUTPUT_FILE, 'w') as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
+    # ── Write to SQLite dashboard_blobs ───────────────────────────────────────
+    import sqlite3
+    db_path = os.path.join(DATA_DIR, "vendas_data.db")
+    conn = sqlite3.connect(db_path)
+    conn.execute("""CREATE TABLE IF NOT EXISTS dashboard_blobs (
+        dashboard_name TEXT, year TEXT, month TEXT, data_json TEXT,
+        PRIMARY KEY (dashboard_name, year, month))""")
+    ref_year  = output.get("reference_date", "")[:4]
+    ref_month = output.get("reference_date", "")[:7]
+    conn.execute("INSERT OR REPLACE INTO dashboard_blobs VALUES (?,?,?,?)",
+                 ("cashflow", ref_year, ref_month, json.dumps(output, ensure_ascii=False)))
+    conn.commit()
+    conn.close()
+
     print(f'✅  Wrote {len(records)} daily records → {OUTPUT_FILE}')
     print(f'📊  Total Inflow 90d   : R$ {total_inflow/1e6:.1f}M')
     print(f'📊  Total Outflow 90d  : R$ {total_outflow/1e6:.1f}M')

@@ -1,0 +1,45 @@
+flowchart LR
+    EPBCS["Oracle EPBCS\n(REST API v3)"]
+
+    subgraph ETL["Scripts Python (agendados)"]
+        S1["fetch_current_data.py\nAno corrente"]
+        S2["fetch_vendasdia_data.py\nAcomp. diario"]
+        S3["fetch_produtos_data.py\nProdutos"]
+        S4["export_trade_mkt_json.py\nTrade Mkt"]
+        S5["fetch_historical_data.py\nFY24+FY25"]
+    end
+
+    subgraph DB["vendas_data.db (SQLite - fonte unica)"]
+        T1["fact_vendas\nFY24 . FY25 . FY26"]
+        T2["dashboard_blobs\nvendasdia . trademkt\nprodutos . cashflow"]
+    end
+
+    subgraph API["FastAPI :8000"]
+        E1["/api/current_data"]
+        E2["/api/dashboard/nome"]
+        E3["/api/cash-flow"]
+    end
+
+    subgraph VITE["Vite :5173"]
+        V1["/api/chat - Claude + MCP"]
+        V2["proxy tudo para FastAPI"]
+    end
+
+    APP["Dashboard React"]
+    MCP["MCP Server :3001"]
+    USER["Usuario"]
+
+    EPBCS --> ETL
+    ETL --> T1
+    ETL --> T2
+    T1 --> E1
+    T2 --> E2
+    T2 --> E3
+    E1 --> VITE
+    E2 --> VITE
+    E3 --> VITE
+    VITE --> APP
+    APP --> USER
+    USER -->|chat| V1
+    V1 <-->|ferramentas| MCP
+    MCP <-->|REST| EPBCS

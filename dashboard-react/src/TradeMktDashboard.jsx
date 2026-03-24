@@ -45,23 +45,40 @@ function KpiCard({ label, value, sub, color, icon, trend }) {
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
-export default function TradeMktDashboard() {
+export default function TradeMktDashboard({ globalYear, globalMonth }) {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [view, setView] = useState('filial')
   const [mesFilter, setMesFilter] = useState('all')
   const [filialFilter, setFilialFilter] = useState('all')
   const [setorFilter, setSetorFilter] = useState('all')
+  const [anoFilter, setAnoFilter] = useState('FY2026')
   const [topN, setTopN] = useState(20)
   const [search, setSearch] = useState('')
-  const [anoFilter, setAnoFilter] = useState('FY2026')
+  const [errorMsg, setErrorMsg] = useState(null)
 
   useEffect(() => {
-    fetch('/data/trade_mkt.json')
+    if (globalYear === 'all' || globalMonth === 'all') {
+      setData(null)
+      setErrorMsg('Selecione um Ano e Mês específicos no menu superior.')
+      setLoading(false)
+      return
+    }
+    setLoading(true)
+    setErrorMsg(null)
+    fetch(`/api/dashboard/trademkt?year=${globalYear}&month=${globalMonth}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { setData(d); setLoading(false) })
-      .catch(() => setLoading(false))
-  }, [])
+      .then((d) => { 
+        if (d.error) {
+           setData(null)
+           setErrorMsg(d.error)
+        } else {
+           setData(d)
+        }
+        setLoading(false) 
+      })
+      .catch(() => { setData(null); setErrorMsg('Erro de conexão com API'); setLoading(false) })
+  }, [globalYear, globalMonth])
 
   // ── Total BU row ────────────────────────────────────────────────────────────
   const totalBU = useMemo(() => {
@@ -256,7 +273,7 @@ export default function TradeMktDashboard() {
     return (
       <div className="tm2-error">
         <h3>Dados não encontrados</h3>
-        <p>Arquivo <code>/data/trade_mkt.json</code> não disponível.</p>
+        <p>{errorMsg || 'Erro ao carregar dados da API.'}</p>
       </div>
     )
   }

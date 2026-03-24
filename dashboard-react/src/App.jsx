@@ -8,6 +8,7 @@ import AcompanhamentoDiario from './AcompanhamentoDiario'
 import DesempenhoGauges from './DesempenhoGauges'
 import ProdutosDashboard from './ProdutosDashboard'
 import ChatHistoryPage from './ChatHistoryPage'
+import StitchScreen from './CategoryDeepdive'
 import D3LineChart from './charts/D3LineChart'
 import D3RadarChart from './charts/D3RadarChart'
 import './App.css'
@@ -49,9 +50,9 @@ function App() {
   const [data, setData] = useState({ records: [] })
   const [currentMeta, setCurrentMeta] = useState(null)   // meta from current_data.json
   const [scenario, setScenario] = useState('all')
-  const [year, setYear] = useState('all')
+  const [globalYear, setGlobalYear] = useState('FY26')
   const [filial, setFilial] = useState('all')
-  const [month, setMonth] = useState('all')
+  const [globalMonth, setGlobalMonth] = useState('Mar')
   const [categoria, setCategoria] = useState('all')
   const [kpi, setKpi] = useState('Total Venda')
 
@@ -60,37 +61,27 @@ function App() {
     // 1. Try loading historical_data.json (FY24+FY25) + current_data.json (runtime year)
     // 2. Merge records from both; store runtime meta (ano, mes, dia) from current
     // 3. Fall back to legacy dashboard_data.json if neither new file exists
-    Promise.allSettled([
-      fetch('/data/historical_data.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/data/current_data.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    ]).then(([histRes, currRes]) => {
-      const histRecords = histRes.value?.records ?? []
-      const currRecords = currRes.value?.records ?? []
-      const merged = [...histRecords, ...currRecords]
-
-      if (merged.length > 0) {
-        setData({ records: merged })
-        if (currRes.value?.meta) setCurrentMeta(currRes.value.meta)
-      } else {
-        // Fallback: legacy single-file load
-        fetch('/data/dashboard_data.json')
-          .then(r => r.ok ? r.json() : Promise.reject())
-          .then(d => setData(Array.isArray(d.records) ? d : { records: [] }))
-          .catch(() => setData({ records: [] }))
-      }
-    })
+    // All records (historical + current) come from FastAPI /api/current_data
+    fetch('/api/current_data')
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .then(d => {
+        const records = d?.records ?? []
+        setData({ records })
+        if (d?.meta) setCurrentMeta(d.meta)
+      })
   }, [])
 
   const records = useMemo(() => {
     return (data.records || []).filter(r => {
       if (scenario !== 'all' && (r.scenario || 'Real/Trabalho') !== scenario) return false
-      if (year !== 'all' && r.year !== year) return false
+      if (globalYear !== 'all' && r.year !== globalYear) return false
       if (filial !== 'all' && r.filial !== filial) return false
-      if (month !== 'all' && r.month !== month) return false
+      if (globalMonth !== 'all' && r.month !== globalMonth) return false
       if (categoria !== 'all' && r.categoria !== categoria) return false
       return true
     })
-  }, [data, scenario, year, filial, month, categoria])
+  }, [data, scenario, globalYear, filial, globalMonth, categoria])
 
   const scenarios = useMemo(() => [...new Set((data.records || []).map(r => r.scenario || 'Real/Trabalho'))].sort((a,b) => a === 'Real/Trabalho' ? -1 : a.localeCompare(b)), [data])
   const years = useMemo(() => [...new Set((data.records || []).map(r => r.year))].sort(), [data])
@@ -319,6 +310,24 @@ function App() {
           Trade Mkt
         </button>
         <button
+          className={`header-tab-btn ${activeTab === 'perf-regional' ? 'active' : ''}`}
+          onClick={() => setActiveTab('perf-regional')}
+        >
+          🗺️ Perf. Regional
+        </button>
+        <button
+          className={`header-tab-btn ${activeTab === 'analise-cat' ? 'active' : ''}`}
+          onClick={() => setActiveTab('analise-cat')}
+        >
+          📦 Análise Cat.
+        </button>
+        <button
+          className={`header-tab-btn ${activeTab === 'gestao-estoque' ? 'active' : ''}`}
+          onClick={() => setActiveTab('gestao-estoque')}
+        >
+          🏭 Gestão Estoque
+        </button>
+        <button
           className={`header-tab-btn ${activeTab === 'config' ? 'active' : ''}`}
           onClick={() => setActiveTab('config')}
         >
@@ -340,7 +349,6 @@ function App() {
       <span className="header-badge">
         {activeTab === 'cashflow' ? 'Rolling 90 dias' : activeTab === 'trademkt' ? 'Por filial / setor / fornecedor' : activeTab === 'config' ? 'Configuração' : activeTab === 'help' ? 'Documentação' : activeTab === 'conversas' ? 'Histórico de conversas' : activeTab === 'gauges' ? 'Mesmas / Novas Lojas · Gauges' : activeTab === 'vendasdia' ? 'Acompanhamento Diário · VendaDia' : activeTab === 'produtos' ? 'Por Produto · Mar 2026' : (scenario === 'all' ? 'Real + Orçamento' : (SCENARIO_LABELS[scenario] || scenario))}
       </span>
-      {/* Só na aba Vendas & KPIs: evita misturar com Vendas Dia / Trade Mkt / outros períodos */}
       {currentMeta && activeTab === 'vendas' && (
         <span
           title="Referência do arquivo current_data.json (carga EPM)"
@@ -354,6 +362,18 @@ function App() {
           <span style={{ color: '#8b5cf6', fontWeight: 600 }}>dia {currentMeta.dia}</span>
         </span>
       )}
+      <div className="global-date-picker" style={{ display: 'flex', gap: '8px', alignItems: 'center', marginLeft: 'auto', marginRight: '16px' }}>
+        <select value={globalYear} onChange={e => setGlobalYear(e.target.value)} style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}>
+          <option value="all">Todos</option>
+          <option value="FY24">FY24</option>
+          <option value="FY25">FY25</option>
+          <option value="FY26">FY26</option>
+        </select>
+        <select value={globalMonth} onChange={e => setGlobalMonth(e.target.value)} style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}>
+          <option value="all">Todos</option>
+          {MONTH_ORDER.map(m => <option key={m} value={m}>{m}</option>)}
+        </select>
+      </div>
     </header>
   )
 
@@ -362,7 +382,7 @@ function App() {
       <div>
         <AppHeader />
         <main className="container">
-          <VendasDiaDashboard />
+          <VendasDiaDashboard globalYear={globalYear} globalMonth={globalMonth} />
         </main>
       </div>
     )
@@ -373,7 +393,7 @@ function App() {
       <div>
         <AppHeader />
         <main className="container">
-          <ProdutosDashboard />
+          <ProdutosDashboard globalYear={globalYear} globalMonth={globalMonth} />
         </main>
       </div>
     )
@@ -439,10 +459,22 @@ function App() {
       <div>
         <AppHeader />
         <main className="container">
-          <TradeMktDashboard />
+          <TradeMktDashboard globalYear={globalYear} globalMonth={globalMonth} />
         </main>
       </div>
     )
+  }
+
+  if (activeTab === 'perf-regional') {
+    return (<div><AppHeader /><StitchScreen src="/stitch/performance-regional.html" title="Performance Regional" /></div>)
+  }
+
+  if (activeTab === 'analise-cat') {
+    return (<div><AppHeader /><StitchScreen src="/stitch/analise-categoria.html" title="Análise de Categoria" /></div>)
+  }
+
+  if (activeTab === 'gestao-estoque') {
+    return (<div><AppHeader /><StitchScreen src="/stitch/gestao-estoque.html" title="Gestão de Estoque" /></div>)
   }
 
   if (activeTab === 'config') {
@@ -484,9 +516,9 @@ function App() {
               {scenarios.map(s => <option key={s} value={s}>{SCENARIO_LABELS[s] || s}</option>)}
             </select>
           </div>
-          <div className="filter-group">
+          <div className="filter-group" style={{ display: 'none' }}>
             <label>Ano</label>
-            <select value={year} onChange={e => setYear(e.target.value)}>
+            <select value={globalYear} onChange={e => setGlobalYear(e.target.value)}>
               <option value="all">Todos</option>
               {years.map(y => <option key={y} value={y}>{y}</option>)}
             </select>
@@ -498,9 +530,9 @@ function App() {
               {filiais.map(f => <option key={f} value={f}>{f}</option>)}
             </select>
           </div>
-          <div className="filter-group">
+          <div className="filter-group" style={{ display: 'none' }}>
             <label>Mês</label>
-            <select value={month} onChange={e => setMonth(e.target.value)}>
+            <select value={globalMonth} onChange={e => setGlobalMonth(e.target.value)}>
               <option value="all">Todos</option>
               {MONTH_ORDER.map(m => <option key={m} value={m}>{m}</option>)}
             </select>

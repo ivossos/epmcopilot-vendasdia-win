@@ -215,6 +215,23 @@ def main():
     OUT_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {len(records):,} records → {OUT_PATH}")
 
+    # ── Write to SQLite fact_vendas ───────────────────────────────────────────
+    import sqlite3
+    db_path = PROJECT / "data" / "vendas_data.db"
+    conn = sqlite3.connect(db_path)
+    conn.execute("""CREATE TABLE IF NOT EXISTS fact_vendas (
+        scenario TEXT, year TEXT, month TEXT, filial TEXT,
+        categoria TEXT, account TEXT, value REAL)""")
+    for year_val in HISTORICAL_YEARS:
+        conn.execute("DELETE FROM fact_vendas WHERE year = ?", (year_val,))
+    conn.executemany(
+        "INSERT INTO fact_vendas (scenario, year, month, filial, categoria, account, value) VALUES (?,?,?,?,?,?,?)",
+        [(r["scenario"], r["year"], r["month"], r["filial"], r["categoria"], r["account"], r["value"]) for r in records],
+    )
+    conn.commit()
+    conn.close()
+    print(f"Saved {len(records):,} records → fact_vendas (SQLite)")
+
 
 if __name__ == "__main__":
     main()

@@ -134,7 +134,7 @@ export default function CashFlowDashboard() {
   const [openingBalanceInput, setOpeningBalanceInput] = useState('')  // user override (R$ M)
 
   useEffect(() => {
-    fetch('/data/cash_flow_forecast.json')
+    fetch('/api/cash-flow')
       .then(r => r.ok ? r.json() : Promise.reject('not found'))
       .then(d => {
         setData(d)
